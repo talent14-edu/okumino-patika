@@ -580,7 +580,22 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
   .kkartlar .kkart,.cumle-yuvalar .kkart{font-size:14px; padding:3px 8px}
   .tas-kus{width:56px}
 }
-/*CTF*/.ctf-sifre{display:flex; flex-direction:column; align-items:center; gap:6px; margin-top:4px}.ctf-sifre p{margin:0; font:700 clamp(14px,2.1vh,17px) var(--okuma); color:var(--murekkep)}@media (max-height:700px){#sonucKutu .ozet{display:none} #sonucKutu img.mino-b{height:64px} #sonucKutu .sifre-kod{font-size:22px; padding:4px 16px}}</style>
+/*CTF*/.ctf-sifre{display:flex; flex-direction:column; align-items:center; gap:6px; margin-top:4px}.ctf-sifre p{margin:0; font:700 clamp(14px,2.1vh,17px) var(--okuma); color:var(--murekkep)}@media (max-height:700px){#sonucKutu .ozet{display:none} #sonucKutu img.mino-b{height:64px} #sonucKutu .sifre-kod{font-size:22px; padding:4px 16px}}
+/* kutu_kaydir.py: telefonda okuma kutusu kayar */
+@media (max-width:560px){
+  .satirlar{position:relative; overscroll-behavior:contain}
+  .baslik-satir{flex-wrap:wrap; row-gap:6px} .baslik-satir .dinle-btn{flex-shrink:1; min-width:0; max-width:100%}
+  .satirlar.devami{-webkit-mask-image:linear-gradient(#000 calc(100% - 44px),rgba(0,0,0,.25)); mask-image:linear-gradient(#000 calc(100% - 44px),rgba(0,0,0,.25))}
+  .kaydir-ipucu{align-self:center; position:relative; z-index:3; margin:-40px 0 4px; padding:5px 16px; border:0; border-radius:99px;
+    background:var(--turuncu,#E8650A); color:#fff; font:800 14px var(--baslik,inherit); box-shadow:0 3px 10px rgba(0,0,0,.18); cursor:pointer;
+    animation:kaydirZipla 1.6s ease-in-out infinite}
+  .kaydir-ipucu[hidden]{display:none}
+}
+@media not all and (max-width:560px){ .kaydir-ipucu{display:none} }
+@keyframes kaydirZipla{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+@media (prefers-reduced-motion:reduce){ .kaydir-ipucu{animation:none} }
+/* kutu_kaydir.py son */
+</style>
 </head>
 <body>
 <article class="kabuk" aria-label="Adım 16: Ninninin Yolculuğu">
@@ -591,7 +606,7 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
       <span class="kitap-adi">Ninninin Yolculuğu<small>Etekleri Zil Çalan Robot</small></span>
     </div>
     <div class="araclar">
-      <span class="damla" id="damla" title="Topladığın damlalar">💧 <b id="damlaSay">0</b>&nbsp;/&nbsp;<span id="damlaMaks">20</span></span>
+      <span class="damla" id="damla" title="Topladığınız damlalar">💧 <b id="damlaSay">0</b>&nbsp;/&nbsp;<span id="damlaMaks">20</span></span>
       <div class="arac" role="group" aria-label="Yazı boyutu">
         <button type="button" id="kucult" aria-label="Yazıyı küçült">A−</button>
         <button type="button" id="buyut" aria-label="Yazıyı büyüt">A+</button>
@@ -617,15 +632,15 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
           <div class="giris-kart">
             <span class="hazirlik-rozet">🎒 Hazırlık · Okumadan önce</span>
             <h2>Başlık: Ninninin Yolculuğu · Bu Kez Zili Kim Çaldı?</h2>
-            <p class="giris-bilgi"><img src="img/mino_selam.webp" alt=""><span>Resme ve başlığa bak. Bu bir soru değil, sadece bir <b>tahmin</b>. Puan yok.</span></p>
-            <p class="giris-soru">Başlıklar: “Ninninin Yolculuğu” ve “Bu Kez Zili Kim Çaldı?”. Sence zili kim çaldı?</p>
+            <p class="giris-bilgi"><img src="img/mino_selam.webp" alt=""><span>Resme ve başlığa bakın. Bu bir soru değil, sadece bir <b>tahmin</b>. Puan yok.</span></p>
+            <p class="giris-soru">Başlıklar: “Ninninin Yolculuğu” ve “Bu Kez Zili Kim Çaldı?”. Sizce zili kim çaldı?</p>
             <div class="tahmin-buyuk" id="tahminSec">
               <button type="button"><i>🚪</i>Kapıya gelen biri</button>
               <button type="button"><i>🤖</i>Yine Dilbaz</button>
               <button type="button"><i>🐈</i>Kedi</button>
             </div>
             <p class="tahmin-cevap" id="tahminNot" hidden>Güzel tahmin! Hadi okuyup bakalım.</p>
-            <button type="button" class="dugme turuncu" id="okumayaBasla" hidden>Okumaya başla →</button>
+            <button type="button" class="dugme turuncu" id="okumayaBasla" hidden>Okumaya başlayın →</button>
           </div>
         </div>
       </section>
@@ -637,7 +652,7 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
           <div class="oku-sag">
             <div class="baslik-satir">
               <h1 class="bolum-baslik" id="bolumBaslik"><span class="no">25.</span> Ninninin Yolculuğu</h1>
-              <button type="button" class="dinle-btn" id="dinleBtn" aria-pressed="false"><i>▶</i><span>Dinle</span></button>
+              <button type="button" class="dinle-btn" id="dinleBtn" aria-pressed="false"><i>▶</i><span>Dinleyin</span></button>
             </div>
             <div class="satirlar" id="satirlar">
               <p>O akşam ailece küçük bir kutlama yaptılar.</p>
@@ -677,7 +692,7 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
         <div class="etk">
           <div class="etk-ust">
             <h2><span>1</span>Ninni</h2>
-            <div class="etk-sag"><span class="haklar" id="e1Hak" title="Bu sorudan alabileceğin damla"></span><button type="button" class="kucuk-btn metne-bak">📖 Metne bak</button></div>
+            <div class="etk-sag"><span class="haklar" id="e1Hak" title="Bu sorudan alabileceğin damla"></span><button type="button" class="kucuk-btn metne-bak">📖 Metne bakın</button></div>
           </div>
           <div class="cekmece" hidden></div>
           <p class="soru" id="e1Soru"></p>
@@ -691,7 +706,7 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
         <div class="etk">
           <div class="etk-ust">
             <h2><span>2</span>Deneme</h2>
-            <div class="etk-sag"><span class="haklar" id="e2Hak" title="Bu sorudan alabileceğin damla"></span><button type="button" class="kucuk-btn metne-bak">📖 Metne bak</button></div>
+            <div class="etk-sag"><span class="haklar" id="e2Hak" title="Bu sorudan alabileceğin damla"></span><button type="button" class="kucuk-btn metne-bak">📖 Metne bakın</button></div>
           </div>
           <div class="cekmece" hidden></div>
           <p class="soru" id="e2Soru"></p>
@@ -704,17 +719,17 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
       <section class="panel" id="p-e3" hidden>
         <div class="etk">
           <div class="etk-ust">
-            <h2><span>3</span>Sırala</h2>
-            <div class="etk-sag"><span class="haklar" id="e3Hak" title="Bu sorudan alabileceğin damla"></span><button type="button" class="kucuk-btn metne-bak">📖 Metne bak</button></div>
+            <h2><span>3</span>Sıralayın</h2>
+            <div class="etk-sag"><span class="haklar" id="e3Hak" title="Bu sorudan alabileceğin damla"></span><button type="button" class="kucuk-btn metne-bak">📖 Metne bakın</button></div>
           </div>
           <div class="cekmece" hidden></div>
-          <p class="soru">Olayları oluş sırasına koy.</p>
+          <p class="soru">Olayları oluş sırasına koyun.</p>
           <div class="sira-alan">
             <div class="sira-yuvalar" id="e3Yuvalar" style="grid-template-columns:repeat(4,minmax(0,1fr))"></div>
-            <div class="sira-tus"><button type="button" class="dugme" id="e3Sil">↺ Temizle</button><button type="button" class="dugme turuncu" id="e3Kontrol" disabled>Kontrol et ✓</button></div>
+            <div class="sira-tus"><button type="button" class="dugme" id="e3Sil">↺ Temizleyin</button><button type="button" class="dugme turuncu" id="e3Kontrol" disabled>Kontrol edin ✓</button></div>
             <div class="sira-kartlar" id="e3Kartlar" style="grid-template-columns:repeat(4,minmax(0,1fr))"></div>
           </div>
-          <div class="mino" id="e3Mino"><img src="img/mino_selam.webp" alt="Mino"><p>Bir karta dokun, sıradaki kutuya geçsin.</p></div>
+          <div class="mino" id="e3Mino"><img src="img/mino_selam.webp" alt="Mino"><p>Bir karta dokunun, sıradaki kutuya geçsin.</p></div>
         </div>
       </section>
 
@@ -723,19 +738,19 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
         <div class="etk">
           <div class="etk-ust">
             <h2><span>4</span>Bence…</h2>
-            <div class="etk-sag"><span class="haklar" id="e4Hak" title="Bu sorudan alabileceğin damla"></span><button type="button" class="kucuk-btn metne-bak">📖 Metne bak</button></div>
+            <div class="etk-sag"><span class="haklar" id="e4Hak" title="Bu sorudan alabileceğin damla"></span><button type="button" class="kucuk-btn metne-bak">📖 Metne bakın</button></div>
           </div>
           <div class="cekmece" hidden></div>
-          <p class="soru">Saniye Hanım ninninin kaydını kız kardeşine gönderdi. Sen ne düşünüyorsun?</p>
+          <p class="soru">Saniye Hanım ninninin kaydını kız kardeşine gönderdi. Siz ne düşünüyorsunuz?</p>
           <div class="yaz-alan">
-            <div class="cumle-yuvalar" id="e4Cumle" aria-label="Kurduğun cümle"></div>
+            <div class="cumle-yuvalar" id="e4Cumle" aria-label="Kurduğunuz cümle"></div>
             <div class="kkartlar" id="e4Kartlar"></div>
             <div class="yaz-tus">
-              <button type="button" class="dugme" id="e4Sil">↺ Temizle</button>
-              <button type="button" class="dugme turuncu" id="e4Kontrol" disabled>Kontrol et ✓</button>
+              <button type="button" class="dugme" id="e4Sil">↺ Temizleyin</button>
+              <button type="button" class="dugme turuncu" id="e4Kontrol" disabled>Kontrol edin ✓</button>
             </div>
           </div>
-          <div class="mino" id="e4Mino"><img src="img/mino_selam.webp" alt="Mino"><p>Kartlara sırayla dokun. Hepsi gerekmez!</p></div>
+          <div class="mino" id="e4Mino"><img src="img/mino_selam.webp" alt="Mino"><p>Kartlara sırayla dokunun. Hepsi gerekmez!</p></div>
         </div>
       </section>
 
@@ -746,7 +761,7 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
           <h2 id="sonucBaslik">Aferin! Adım 16 tamam!</h2>
           <div class="skor"><b id="skorSay">0</b><span>/ 20 damla 💧</span></div>
           <div class="ozet" id="ozet"></div>
-          <!-- CTF ŞİFRE --><div class="ctf-sifre"><p>Şifren:</p><span class="sifre-kod">okumino</span><p>Bu şifreyi Okumino’daki “Şifreyi yaz” kutusuna yaz.</p></div><!-- /CTF ŞİFRE -->
+          <!-- CTF ŞİFRE --><div class="ctf-sifre"><p>Şifreniz:</p><span class="sifre-kod">okumino</span><p>Bu şifreyi Okumino’daki “Şifreyi yaz” kutusuna yazın.</p></div><!-- /CTF ŞİFRE -->
         </div>
       </section>
     </div>
@@ -760,10 +775,10 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
           <path id="rayDolu" d="M42 30 C 80 90, 80 110, 58 140 S 20 220, 42 250 S 80 330, 58 360 S 30 440, 42 470" stroke="#3fa45b" pathLength="100" stroke-dasharray="0 100" style="transition:stroke-dasharray .8s ease"/>
         </svg>
         <button type="button" class="istasyon" data-git="giris"><span class="tas"><img src="img/step16/ikon16_1.webp" alt=""></span><span>Hazırlık</span></button>
-        <button type="button" class="istasyon" data-git="oku" disabled><span class="tas"><img src="img/step16/ikon16_2.webp" alt=""></span><span>Oku</span></button>
+        <button type="button" class="istasyon" data-git="oku" disabled><span class="tas"><img src="img/step16/ikon16_2.webp" alt=""></span><span>Okuyun</span></button>
         <button type="button" class="istasyon" data-git="e1" disabled><span class="tas"><img src="img/step16/ikon16_4.webp" alt=""></span><span>Ninni</span></button>
         <button type="button" class="istasyon" data-git="e2" disabled><span class="tas"><img src="img/step16/ikon16_5.webp" alt=""></span><span>Deneme</span></button>
-        <button type="button" class="istasyon" data-git="e3" disabled><span class="tas"><img src="img/step16/ikon16_6.webp" alt=""></span><span>Sırala</span></button>
+        <button type="button" class="istasyon" data-git="e3" disabled><span class="tas"><img src="img/step16/ikon16_6.webp" alt=""></span><span>Sıralayın</span></button>
         <button type="button" class="istasyon" data-git="e4" disabled><span class="tas"><img src="img/step16/ikon16_7.webp" alt=""></span><span>Bence</span></button>
         <button type="button" class="istasyon" data-git="sonuc" disabled><span class="tas"><img src="img/step16/ikon16_3.webp" alt=""></span><span>Sonuç</span></button>
       </div>
@@ -777,7 +792,7 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
         <h2 id="durakBaslik">Dur bakalım!</h2>
         <p class="giris-soru" id="durakSoru"></p>
         <div class="tahmin-buyuk" id="durakSec"></div>
-        <p class="tahmin-cevap">Tahmin et, sonra dinleyip görelim. Puan yok.</p>
+        <p class="tahmin-cevap">Tahmin edin, sonra dinleyip görelim. Puan yok.</p>
       </div>
     </section>
   </div>
@@ -789,7 +804,7 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
   let TAHMIN = null; // giriş ekranındaki tahmin (puanlanmaz)
   const SATIRLAR = ["O akşam ailece küçük bir kutlama yaptılar.", "Saniye Hanım’ın kız kardeşi de onları görüntülü aradı.", "Dilbaz, perşembe gecesi kaydettiği ninniyi salonda çalmaya başladı.", "Telefon ekranındaki kız kardeşi de ninniye eşlik etti.", "İki kardeş, annelerini anarak ninniyi birlikte söyledi.", "Saniye Hanım’ın kız kardeşi, ninni bitince gözlerini silerek gülümsedi.", "Ardından devrilen ceviz ağacının yerine yeni bir fidan diktiğini anlattı.", "Saniye Hanım, “Bu ninniyi senin torunların da duysun. Kaydını sana gönderiyorum.” dedi.", "Çağan onları izlerken bir şeyi daha anladı.", "Bir ninni, bir aileyi kuşaktan kuşağa birbirine bağlıyordu.", "\u0000Bu Kez Zili Kim Çaldı?", "Cumartesi sabahı Murat Bey, Dilbaz’ın acil durum özelliğini yeniden açmadan önce", "küçük bir deneme yapmak istedi.", "Nesrin Hanım yüzünü asarak “Bu haberi duyunca içim yandı.” dedi.", "Dilbaz bu kez yangın alarmı vermedi.", "Nesrin Hanım’ın yüzüne bakıp “Bu haber sizi çok üzmüş. Umarım her şey yoluna girer.” dedi. Murat Bey, Dilbaz’ın deyimi doğru anladığını görünce gülümsedi.", "O sırada Çağan’ın tabletine Emre’den bir mesaj geldi.", "Okul yönetimi, Deyim Avcısı oyununu okulun internet sitesi üzerinden bütün öğrencilerle paylaşacaktı.", "Çağan sevinçle salonda koşmaya başladı.", "Dilbaz ona baktı ve “Çağan’ın etekleri zil çalıyor!” dedi.", "Tam o anda kapı zili çaldı.", "Herkes şaşkınlıkla Dilbaz’a döndü.", "Dilbaz, “Bu kez ben çalmadım!” dedi.", "Kapıda, oyunun başarısını kutlamaya gelen Melis ile Emre duruyordu."];
   const R = 'img/step16/';
-  const CONFIG = {"durak": {"i": 178, "soru": "Dilbaz, “Çağan’ın etekleri zil çalıyor!” dedi. Sence bu kez ne olacak?", "secenekler": [["🔔", "Zil çalacak ama başka bir nedenle"], ["🤖", "Dilbaz yine zili çalacak"], ["🔕", "Hiçbir şey olmayacak"]], "kodlar": ["T.D.6.2", "T.O.6.4", "KB2.11", "E3.2"], "u": "U4"}, "giris_kodlar": ["T.O.6.4", "KB2.11", "OB4", "E1.1"], "etkinlikler": [{"id": "e1", "tip": "secim", "ad": "Ninni", "mino": "Cümleden ne çıkar?", "sorular": [{"soru": "“Bir ninni, bir aileyi kuşaktan kuşağa birbirine bağlıyordu.” Bu cümleden hangisi çıkarılabilir?", "dogru": 0, "kartlar": [{"ad": "Ninniler aile anılarını yeni kuşaklara taşır"}, {"ad": "Ninniler yalnızca bebekler için söylenir"}, {"ad": "Ninniler kısa sürede unutulur"}], "ipucu": "Ninni annelerden torunlara nasıl ulaştı?", "iyi": "Evet! Ninni ailenin hafızası."}], "kodlar": ["T.O.6.6", "KB2.17", "KB3.3", "E3.4", "OB5.3"], "uygulama": "U7"}, {"id": "e2", "tip": "secim", "ad": "Deneme", "mino": "Murat Bey neyi denedi?", "sorular": [{"soru": "Murat Bey denemede neyi görmek istedi?", "dogru": 0, "kartlar": [{"ad": "Dilbaz’ın “içim yandı” sözünü doğru anlayıp anlamadığını"}, {"ad": "Dilbaz’ın ne kadar hızlı olduğunu"}, {"ad": "Kapı zilinin çalışıp çalışmadığını"}], "ipucu": "Acil durum özelliğini açmadan önce…", "iyi": "Evet! Bu kez alarm yok, teselli var."}, {"soru": "Bu kez kapı zilini kim çaldı?", "dogru": 0, "kartlar": [{"ad": "Melis ile Emre"}, {"ad": "Dilbaz"}, {"ad": "Hülya Öğretmen"}], "ipucu": "Kapıda kim duruyordu?", "iyi": "Evet! Dilbaz çalmadı."}], "kodlar": ["T.O.6.6", "T.D.6.5", "KB2.4"], "uygulama": "U7"}, {"id": "e3", "tip": "sira", "ad": "Sırala", "soru": "Olayları oluş sırasına koy.", "kartlar": ["Kız kardeş görüntülü aradı.", "İki kardeş ninniyi söyledi.", "Dilbaz deyimi doğru anladı.", "Melis ile Emre kapıya geldi."], "ilk": "Kutlama akşamı ne oldu?", "bitti": "Sıra doğru!", "kodlar": ["T.O.6.6", "T.D.6.5", "KB2.5"], "uygulama": "U7"}, {"id": "e4", "tip": "kelime", "ad": "Bence…", "onek": ["Bence"], "soru": "Saniye Hanım ninninin kaydını kız kardeşine gönderdi. Sen ne düşünüyorsun?", "kartlar": ["Saniye Hanım", "çok güzel yaptı,", "çünkü", "ninni", "torunlara da ulaşacak.", "gereksiz yaptı,", "ninniler eskidi."], "cevap": ["Saniye Hanım", "çok güzel yaptı,", "çünkü", "ninni", "torunlara da ulaşacak."], "ipuclari": {"gereksiz yaptı,": "Kız kardeş ninniyi duyunca ne hissetti?", "ninniler eskidi.": "Çağan ninni hakkında ne anladı?"}, "ipucu": "Önce düşünceni, sonra “çünkü” ile nedenini kur.", "bitti": "Güzel düşünce! Kültürümüz paylaşınca yaşar.", "kodlar": ["T.Y.6.3", "T.Y.6.18", "E3.5", "SDB2.1", "D19.2"], "uygulama": "U15", "kanit": "uretim"}], "oku": true, "soguk": false};
+  const CONFIG = {"durak": {"i": 178, "soru": "Dilbaz, “Çağan’ın etekleri zil çalıyor!” dedi. Sizce bu kez ne olacak?", "secenekler": [["🔔", "Zil çalacak ama başka bir nedenle"], ["🤖", "Dilbaz yine zili çalacak"], ["🔕", "Hiçbir şey olmayacak"]], "kodlar": ["T.D.6.2", "T.O.6.4", "KB2.11", "E3.2"], "u": "U4"}, "giris_kodlar": ["T.O.6.4", "KB2.11", "OB4", "E1.1"], "etkinlikler": [{"id": "e1", "tip": "secim", "ad": "Ninni", "mino": "Cümleden ne çıkar?", "sorular": [{"soru": "“Bir ninni, bir aileyi kuşaktan kuşağa birbirine bağlıyordu.” Bu cümleden hangisi çıkarılabilir?", "dogru": 0, "kartlar": [{"ad": "Ninniler aile anılarını yeni kuşaklara taşır"}, {"ad": "Ninniler yalnızca bebekler için söylenir"}, {"ad": "Ninniler kısa sürede unutulur"}], "ipucu": "Ninni annelerden torunlara nasıl ulaştı?", "iyi": "Evet! Ninni ailenin hafızası."}], "kodlar": ["T.O.6.6", "KB2.17", "KB3.3", "E3.4", "OB5.3"], "uygulama": "U7"}, {"id": "e2", "tip": "secim", "ad": "Deneme", "mino": "Murat Bey neyi denedi?", "sorular": [{"soru": "Murat Bey denemede neyi görmek istedi?", "dogru": 0, "kartlar": [{"ad": "Dilbaz’ın “içim yandı” sözünü doğru anlayıp anlamadığını"}, {"ad": "Dilbaz’ın ne kadar hızlı olduğunu"}, {"ad": "Kapı zilinin çalışıp çalışmadığını"}], "ipucu": "Acil durum özelliğini açmadan önce…", "iyi": "Evet! Bu kez alarm yok, teselli var."}, {"soru": "Bu kez kapı zilini kim çaldı?", "dogru": 0, "kartlar": [{"ad": "Melis ile Emre"}, {"ad": "Dilbaz"}, {"ad": "Hülya Öğretmen"}], "ipucu": "Kapıda kim duruyordu?", "iyi": "Evet! Dilbaz çalmadı."}], "kodlar": ["T.O.6.6", "T.D.6.5", "KB2.4"], "uygulama": "U7"}, {"id": "e3", "tip": "sira", "ad": "Sıralayın", "soru": "Olayları oluş sırasına koyun.", "kartlar": ["Kız kardeş görüntülü aradı.", "İki kardeş ninniyi söyledi.", "Dilbaz deyimi doğru anladı.", "Melis ile Emre kapıya geldi."], "ilk": "Kutlama akşamı ne oldu?", "bitti": "Sıra doğru!", "kodlar": ["T.O.6.6", "T.D.6.5", "KB2.5"], "uygulama": "U7"}, {"id": "e4", "tip": "kelime", "ad": "Bence…", "onek": ["Bence"], "soru": "Saniye Hanım ninninin kaydını kız kardeşine gönderdi. Siz ne düşünüyorsunuz?", "kartlar": ["Saniye Hanım", "çok güzel yaptı,", "çünkü", "ninni", "torunlara da ulaşacak.", "gereksiz yaptı,", "ninniler eskidi."], "cevap": ["Saniye Hanım", "çok güzel yaptı,", "çünkü", "ninni", "torunlara da ulaşacak."], "ipuclari": {"gereksiz yaptı,": "Kız kardeş ninniyi duyunca ne hissetti?", "ninniler eskidi.": "Çağan ninni hakkında ne anladı?"}, "ipucu": "Önce düşünceni, sonra “çünkü” ile nedenini kurun.", "bitti": "Güzel düşünce! Kültürümüz paylaşınca yaşar.", "kodlar": ["T.Y.6.3", "T.Y.6.18", "E3.5", "SDB2.1", "D19.2"], "uygulama": "U15", "kanit": "uretim"}], "oku": true, "soguk": false};
 
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -831,6 +846,7 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
   let yazi = 0;
   const satirBox = $('#satirlar');
   function sigdir() {
+    if (matchMedia('(max-width:560px)').matches) { [satirBox, $('#satirlarSen')].forEach(b => b && b.style.removeProperty('--sigdir')); window.kutuIpucu && window.kutuIpucu(); return; }   // telefonda küçültme yok, kutu kayar (kutu_kaydir.py)
     if ($('#p-oku').hidden) return;
     satirBox.style.removeProperty('--sigdir'); if (yazi !== 0 && satirBox._taban) { satirBox.style.setProperty('--sigdir', Math.max(12, satirBox._taban + yazi * 2) + 'px'); return; }
     let px = parseFloat(getComputedStyle(satirBox).fontSize);
@@ -885,7 +901,7 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
   $$('.metne-bak').forEach(b => b.onclick = () => {
     const etk = b.closest('.etk'), c = etk.querySelector('.cekmece'), ust = etk.querySelector('.etk-ust');
     c.style.top = (ust.offsetTop + ust.offsetHeight + 6) + 'px';
-    c.hidden = !c.hidden; b.textContent = c.hidden ? '📖 Metne bak' : '✕ Metni kapat'; cal('tik');
+    c.hidden = !c.hidden; b.textContent = c.hidden ? '📖 Metne bakın' : '✕ Metni kapat'; cal('tik');
     if (!c.hidden) METIN_ACMA++;
   });
 
@@ -937,7 +953,7 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
         const t = ses.currentTime; let k = -1; while (k + 1 < OKUMA_ZAMAN.length && OKUMA_ZAMAN[k + 1] <= t) k++;
         // Dinleme durağı: belirlenen kelime bitince anlatıcı durur, çocuk tahmin eder (puansız)
         if (CONFIG.durak && !durakGecti && k > CONFIG.durak.i) {
-          durakGecti = true; ses.pause(); cancelAnimationFrame(raf); isaretle(CONFIG.durak.i); durum(false, 'Devam et');
+          durakGecti = true; ses.pause(); cancelAnimationFrame(raf); isaretle(CONFIG.durak.i); durum(false, 'Devam edin');
           durakAc(() => btn.click()); return;
         }
         isaretle(k);
@@ -952,17 +968,17 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
     btn.onclick = () => {
       if (ses.paused) {
         if (ses.ended || ses.currentTime === 0) { ses.currentTime = 0; DINLEME.baslatma++; }
-        ses.play().then(() => { durum(true, 'Durdur'); cancelAnimationFrame(raf); dongu(); }).catch(() => durum(false, 'Dinle'));
-      } else { ses.pause(); cancelAnimationFrame(raf); durum(false, 'Devam et'); }
+        ses.play().then(() => { durum(true, 'Durdurun'); cancelAnimationFrame(raf); dongu(); }).catch(() => durum(false, 'Dinleyin'));
+      } else { ses.pause(); cancelAnimationFrame(raf); durum(false, 'Devam edin'); }
     };
     ses.addEventListener('ended', () => {
       cancelAnimationFrame(raf);
-      const bitir = () => { DINLEME.tamamlama++; isaretle(-1); durum(false, 'Yeniden dinle'); };
+      const bitir = () => { DINLEME.tamamlama++; isaretle(-1); durum(false, 'Yeniden dinleyin'); };
       // durak son kelimedeyse 'k > i' hiç olmaz: ses bitince durağı aç (durak_son.py)
-      if (CONFIG.durak && !durakGecti) { durakGecti = true; isaretle(CONFIG.durak.i); durum(false, 'Yeniden dinle'); durakAc(bitir); return; }
+      if (CONFIG.durak && !durakGecti) { durakGecti = true; isaretle(CONFIG.durak.i); durum(false, 'Yeniden dinleyin'); durakAc(bitir); return; }
       bitir();
     });
-    window.__okumaDur = () => { if (!ses.paused) { ses.pause(); cancelAnimationFrame(raf); durum(false, 'Devam et'); } };
+    window.__okumaDur = () => { if (!ses.paused) { ses.pause(); cancelAnimationFrame(raf); durum(false, 'Devam edin'); } };
   })();
 
   // ===== Patika =====
@@ -1056,8 +1072,8 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
     const tuttu = onceki === t.dogru;
     EKSTRA.push({ madde: 'tahmin_kontrol', kodlar: ['T.O.6.4', 'KB2.11'], uygulama: 'U5', kanit: 'davranis', deger: { onceki, tuttu } });
     return !onceki ? 'Doğru! Mino’ya göre bu, sözlerin kitabı.'
-      : tuttu ? `Adım ${t.adim}’de de “${onceki}” demiştin. Tahminin tuttu! 🎉`
-      : `Adım ${t.adim}’de “${onceki}” demiştin. Tahminler değişebilir, bu çok normal!`;
+      : tuttu ? `Adım ${t.adim}’de de “${onceki}” demiştiniz. Tahmininiz tuttu! 🎉`
+      : `Adım ${t.adim}’de “${onceki}” demiştiniz. Tahminler değişebilir, bu çok normal!`;
   }
 
   function secimKur(e) {
@@ -1144,7 +1160,7 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
     yuvaHtml: i => `<button type="button" class="yuva" aria-label="${i + 1}. harf"></button>`,
     kartHtml_: k => `<button type="button" class="harf" data-k="${k.i}">${k.t}</button>`,
     ipucu: y => y.some((h, i) => h === 'I' && e.cevap[i] === 'İ') ? 'Neredeyse! Bu kelimedeki i harfinin üstünde nokta var: İ.'
-      : `Kırmızı kutulara bir daha bak. Kelime ${e.ilk} harfiyle başlıyor.`
+      : `Kırmızı kutulara bir daha bakın. Kelime ${e.ilk} harfiyle başlıyor.`
   });
   // Kelime kartları: kartlar sırayla cümleye eklenir, eklenen karta dokununca geri çıkar; çeldirici kartlar var.
   function kelimeKur(e) {
@@ -1210,24 +1226,24 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
       if (bitti) return; bitti = true; kapat();
       [k, $(`#${e.id}Bitti`), $(`#${e.id}Atla`)].forEach(b => b.disabled = true);
       EKSTRA.push({ madde: `${e.id}.konus`, kodlar: e.kodlar, uygulama: e.uygulama, kanit: 'ogretmen', deger: V });
-      mino(`#${e.id}Mino`, V.kayit_sn ? 'Teşekkürler! Cevabını öğretmenin de dinleyebilir.' : 'Tamam! Cevabını öğretmenine de söyleyebilirsin.', 'iyi');
+      mino(`#${e.id}Mino`, V.kayit_sn ? 'Teşekkürler! Cevabını öğretmenin de dinleyebilir.' : 'Tamam! Cevabınızı öğretmeninize de söyleyebilirsiniz.', 'iyi');
       sonraki(e.id, 600);
     };
     const durdur = () => { clearInterval(saat); if (rec && rec.state === 'recording') rec.stop(); };
     k.onclick = async () => {
       if (rec && rec.state === 'recording') { durdur(); return; }
       try { akis = akis || await navigator.mediaDevices.getUserMedia({ audio: true }); V.mikrofon = true; }
-      catch (x) { V.mikrofon = false; mino(`#${e.id}Mino`, 'Mikrofon açılamadı. Cevabını öğretmenine söyleyebilirsin.', 'dur'); $(`#${e.id}Atla`).textContent = 'Devam et →'; return; }
+      catch (x) { V.mikrofon = false; mino(`#${e.id}Mino`, 'Mikrofon açılamadı. Cevabınızı öğretmeninize söyleyebilirsiniz.', 'dur'); $(`#${e.id}Atla`).textContent = 'Devam edin →'; return; }
       if (V.kayit_sn) V.tekrar++;
       parca = []; rec = new MediaRecorder(akis); rec.ondataavailable = x => parca.push(x.data);
       rec.onstop = () => {
         V.kayit_sn = +((performance.now() - t0) / 1000).toFixed(1);
         ses.src = URL.createObjectURL(new Blob(parca, { type: rec.mimeType })); ses.hidden = false; sure.hidden = true;
-        k.textContent = '🎙️ Yeniden kaydet'; k.classList.replace('kirmizi', 'turuncu'); $(`#${e.id}Bitti`).hidden = false;
-        mino(`#${e.id}Mino`, 'Harika! Kendini dinleyebilirsin.', 'iyi');
+        k.textContent = '🎙️ Yeniden kaydedin'; k.classList.replace('kirmizi', 'turuncu'); $(`#${e.id}Bitti`).hidden = false;
+        mino(`#${e.id}Mino`, 'Harika! Kendinizi dinleyebilirsiniz.', 'iyi');
       };
       rec.start(); t0 = performance.now(); cal('tik');
-      k.textContent = '⏹ Bitir'; k.classList.replace('turuncu', 'kirmizi'); sure.hidden = false; sure.textContent = '● 0 sn';
+      k.textContent = '⏹ Bitirin'; k.classList.replace('turuncu', 'kirmizi'); sure.hidden = false; sure.textContent = '● 0 sn';
       saat = setInterval(() => { const sn = Math.floor((performance.now() - t0) / 1000); sure.textContent = `● ${sn} sn`; if (sn >= 30) durdur(); }, 250);
     };
     ses.onplay = () => { V.dinledi = true; };
@@ -1248,7 +1264,7 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
         else mino(`#${e.id}Mino`, `Doğru! ${kalan.size} yanlış daha var.`, 'iyi');
       } else if (!b.classList.contains('dogru')) {
         b.classList.add('yanlis'); yanlisCevap(q); setTimeout(() => b.classList.remove('yanlis'), 600);
-        mino(`#${e.id}Mino`, 'Bu sözcük doğru yazılmış. Büyük harflere ve noktalara dikkat et.', 'dur');
+        mino(`#${e.id}Mino`, 'Bu sözcük doğru yazılmış. Büyük harflere ve noktalara dikkat edin.', 'dur');
       }
     });
   }
@@ -1296,5 +1312,25 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
   git('giris');
 })();
 </script>
+<script>/* kutu_kaydir.py */
+(() => {
+  const tel = () => matchMedia('(max-width:560px)').matches;
+  const kutular = ['#satirlar', '#satirlarSen'].map(s => document.querySelector(s)).filter(Boolean);
+  const ipucu = new Map();
+  kutular.forEach(b => {
+    const d = document.createElement('button'); d.type = 'button'; d.className = 'kaydir-ipucu'; d.hidden = true;
+    d.textContent = '↓ Kaydırın'; d.setAttribute('aria-label', 'Metnin devamı için aşağı kaydırın');
+    d.onclick = () => b.scrollBy({ top: b.clientHeight * 0.7, behavior: 'smooth' });
+    b.after(d); ipucu.set(b, d);
+    b.addEventListener('scroll', () => window.kutuIpucu(), { passive: true });
+    if (window.ResizeObserver) new ResizeObserver(() => window.kutuIpucu()).observe(b);
+  });
+  window.kutuIpucu = () => kutular.forEach(b => {
+    const devami = tel() && b.offsetParent !== null && b.scrollHeight - b.scrollTop - b.clientHeight > 6;
+    b.classList.toggle('devami', devami); ipucu.get(b).hidden = !devami;
+  });
+  addEventListener('resize', window.kutuIpucu); window.kutuIpucu();
+})();
+/* kutu_kaydir.py son */</script>
 </body>
 </html>

@@ -574,7 +574,22 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
   .kkartlar .kkart,.cumle-yuvalar .kkart{font-size:14px; padding:3px 8px}
   .tas-kus{width:56px}
 }
-/*CTF*/.ctf-sifre{display:flex; flex-direction:column; align-items:center; gap:6px; margin-top:4px}.ctf-sifre p{margin:0; font:700 clamp(14px,2.1vh,17px) var(--okuma); color:var(--murekkep)}@media (max-height:700px){#sonucKutu .ozet{display:none} #sonucKutu img.mino-b{height:64px} #sonucKutu .sifre-kod{font-size:22px; padding:4px 16px}}</style>
+/*CTF*/.ctf-sifre{display:flex; flex-direction:column; align-items:center; gap:6px; margin-top:4px}.ctf-sifre p{margin:0; font:700 clamp(14px,2.1vh,17px) var(--okuma); color:var(--murekkep)}@media (max-height:700px){#sonucKutu .ozet{display:none} #sonucKutu img.mino-b{height:64px} #sonucKutu .sifre-kod{font-size:22px; padding:4px 16px}}
+/* kutu_kaydir.py: telefonda okuma kutusu kayar */
+@media (max-width:560px){
+  .satirlar{position:relative; overscroll-behavior:contain}
+  .baslik-satir{flex-wrap:wrap; row-gap:6px} .baslik-satir .dinle-btn{flex-shrink:1; min-width:0; max-width:100%}
+  .satirlar.devami{-webkit-mask-image:linear-gradient(#000 calc(100% - 44px),rgba(0,0,0,.25)); mask-image:linear-gradient(#000 calc(100% - 44px),rgba(0,0,0,.25))}
+  .kaydir-ipucu{align-self:center; position:relative; z-index:3; margin:-40px 0 4px; padding:5px 16px; border:0; border-radius:99px;
+    background:var(--turuncu,#E8650A); color:#fff; font:800 14px var(--baslik,inherit); box-shadow:0 3px 10px rgba(0,0,0,.18); cursor:pointer;
+    animation:kaydirZipla 1.6s ease-in-out infinite}
+  .kaydir-ipucu[hidden]{display:none}
+}
+@media not all and (max-width:560px){ .kaydir-ipucu{display:none} }
+@keyframes kaydirZipla{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+@media (prefers-reduced-motion:reduce){ .kaydir-ipucu{animation:none} }
+/* kutu_kaydir.py son */
+</style>
 </head>
 <body>
 <article class="kabuk" aria-label="Adım 14: İlk Prova">
@@ -585,7 +600,7 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
       <span class="kitap-adi">İlk Prova<small>Dokuzuncu Taş</small></span>
     </div>
     <div class="araclar">
-      <span class="damla" id="damla" title="Topladığın damlalar">💧 <b id="damlaSay">0</b>&nbsp;/&nbsp;<span id="damlaMaks">20</span></span>
+      <span class="damla" id="damla" title="Topladığınız damlalar">💧 <b id="damlaSay">0</b>&nbsp;/&nbsp;<span id="damlaMaks">20</span></span>
       <div class="arac" role="group" aria-label="Yazı boyutu">
         <button type="button" id="kucult" aria-label="Yazıyı küçült">A−</button>
         <button type="button" id="buyut" aria-label="Yazıyı büyüt">A+</button>
@@ -611,15 +626,15 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
           <div class="giris-kart">
             <span class="hazirlik-rozet">🎒 Hazırlık · Okumadan önce</span>
             <h2>Başlık: İlk Prova · İki Davetiye</h2>
-            <p class="giris-bilgi"><img src="img/mino_selam.webp" alt=""><span>Resme ve başlığa bak. Bu bir soru değil, sadece bir <b>tahmin</b>. Puan yok.</span></p>
-            <p class="giris-soru">Başlıklar: “İlk Prova” ve “İki Davetiye”. Sence ilk prova nasıl geçecek?</p>
+            <p class="giris-bilgi"><img src="img/mino_selam.webp" alt=""><span>Resme ve başlığa bakın. Bu bir soru değil, sadece bir <b>tahmin</b>. Puan yok.</span></p>
+            <p class="giris-soru">Başlıklar: “İlk Prova” ve “İki Davetiye”. Sizce ilk prova nasıl geçecek?</p>
             <div class="tahmin-buyuk" id="tahminSec">
               <button type="button"><i>🌀</i>Biraz karışacak</button>
               <button type="button"><i>✅</i>Kusursuz geçecek</button>
               <button type="button"><i>🌧️</i>Yağmur yüzünden iptal olacak</button>
             </div>
             <p class="tahmin-cevap" id="tahminNot" hidden>Güzel tahmin! Hadi okuyup bakalım.</p>
-            <button type="button" class="dugme turuncu" id="okumayaBasla" hidden>Okumaya başla →</button>
+            <button type="button" class="dugme turuncu" id="okumayaBasla" hidden>Okumaya başlayın →</button>
           </div>
         </div>
       </section>
@@ -631,7 +646,7 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
           <div class="oku-sag">
             <div class="baslik-satir">
               <h1 class="bolum-baslik" id="bolumBaslik"><span class="no">19.</span> İlk Prova</h1>
-              <button type="button" class="dinle-btn" id="dinleBtn" aria-pressed="false"><i>▶</i><span>Dinle</span></button>
+              <button type="button" class="dinle-btn" id="dinleBtn" aria-pressed="false"><i>▶</i><span>Dinleyin</span></button>
             </div>
             <div class="satirlar" id="satirlar">
               <p>Takım aynı gün öğle arasında ilk <span class="kelime" tabindex="0" data-kelime="prova" data-anlam="Bir gösteriden ya da oyundan önce yapılan deneme.">prova</span>yı yaptı.</p>
@@ -669,12 +684,12 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
         <div class="etk">
           <div class="etk-ust">
             <h2><span>1</span>Sorun ve çözüm</h2>
-            <div class="etk-sag"><span class="haklar" id="e1Hak" title="Bu sorudan alabileceğin damla"></span><button type="button" class="kucuk-btn metne-bak">📖 Metne bak</button></div>
+            <div class="etk-sag"><span class="haklar" id="e1Hak" title="Bu sorudan alabileceğin damla"></span><button type="button" class="kucuk-btn metne-bak">📖 Metne bakın</button></div>
           </div>
           <div class="cekmece" hidden></div>
           <p class="soru" id="e1Soru"></p>
           <div class="kartlar" id="e1Kartlar"></div>
-          <div class="mino" id="e1Mino"><img src="img/mino_selam.webp" alt="Mino"><p>On dokuzuncu sayfaya bak!</p></div>
+          <div class="mino" id="e1Mino"><img src="img/mino_selam.webp" alt="Mino"><p>On dokuzuncu sayfaya bakın!</p></div>
         </div>
       </section>
 
@@ -683,7 +698,7 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
         <div class="etk">
           <div class="etk-ust">
             <h2><span>2</span>Davetiye</h2>
-            <div class="etk-sag"><span class="haklar" id="e2Hak" title="Bu sorudan alabileceğin damla"></span><button type="button" class="kucuk-btn metne-bak">📖 Metne bak</button></div>
+            <div class="etk-sag"><span class="haklar" id="e2Hak" title="Bu sorudan alabileceğin damla"></span><button type="button" class="kucuk-btn metne-bak">📖 Metne bakın</button></div>
           </div>
           <div class="cekmece" hidden></div>
           <p class="soru" id="e2Soru"></p>
@@ -697,12 +712,12 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
         <div class="etk">
           <div class="etk-ust">
             <h2><span>3</span>Sürpriz</h2>
-            <div class="etk-sag"><span class="haklar" id="e3Hak" title="Bu sorudan alabileceğin damla"></span><button type="button" class="kucuk-btn metne-bak">📖 Metne bak</button></div>
+            <div class="etk-sag"><span class="haklar" id="e3Hak" title="Bu sorudan alabileceğin damla"></span><button type="button" class="kucuk-btn metne-bak">📖 Metne bakın</button></div>
           </div>
           <div class="cekmece" hidden></div>
           <p class="soru" id="e3Soru"></p>
           <div class="kartlar" id="e3Kartlar"></div>
-          <div class="mino" id="e3Mino"><img src="img/mino_selam.webp" alt="Mino"><p>Yirminci sayfaya bak!</p></div>
+          <div class="mino" id="e3Mino"><img src="img/mino_selam.webp" alt="Mino"><p>Yirminci sayfaya bakın!</p></div>
         </div>
       </section>
 
@@ -710,18 +725,18 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
       <section class="panel" id="p-e4" hidden>
         <div class="etk">
           <div class="etk-ust">
-            <h2><span>4</span>Kuralı anlat!</h2>
-            <div class="etk-sag"><button type="button" class="kucuk-btn metne-bak">📖 Metne bak</button></div>
+            <h2><span>4</span>Kuralı anlatın!</h2>
+            <div class="etk-sag"><button type="button" class="kucuk-btn metne-bak">📖 Metne bakın</button></div>
           </div>
           <div class="cekmece" hidden></div>
-          <p class="soru">Defne gibi arkadaşlarına dev tahtanın kuralını anlat: Hamleyi kim söyler? Diğer takım ne yapar? Oyundan çıkan ne yapar?</p>
+          <p class="soru">Defne gibi arkadaşlarına dev tahtanın kuralını anlatın: Hamleyi kim söyler? Diğer takım ne yapar? Oyundan çıkan ne yapar?</p>
           <div class="konus">
             <img src="img/mino_dedektif.webp" alt="">
-            <button type="button" class="dugme turuncu" id="e4Kayit">🎙️ Kaydet</button>
+            <button type="button" class="dugme turuncu" id="e4Kayit">🎙️ Kaydedin</button>
             <span class="kayit-sure" id="e4Sure" hidden></span>
             <audio id="e4Ses" controls hidden></audio>
-            <button type="button" class="dugme sari" id="e4Bitti" hidden>Devam et →</button>
-            <button type="button" class="kucuk-link" id="e4Atla">Şimdi kaydetmeden geç</button>
+            <button type="button" class="dugme sari" id="e4Bitti" hidden>Devam edin →</button>
+            <button type="button" class="kucuk-link" id="e4Atla">Şimdi kaydetmeden geçin</button>
           </div>
           <div class="mino" id="e4Mino"><img src="img/mino_selam.webp" alt="Mino"><p>Düğmeye bas; açık, sakin ve anlaşılır konuş. Ellerinle noktaları göster. Sesin bu cihazdan çıkmaz.</p></div>
         </div>
@@ -734,7 +749,7 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
           <h2 id="sonucBaslik">Aferin! Adım 14 tamam!</h2>
           <div class="skor"><b id="skorSay">0</b><span>/ 20 damla 💧</span></div>
           <div class="ozet" id="ozet"></div>
-          <!-- CTF ŞİFRE --><div class="ctf-sifre"><p>Şifren:</p><span class="sifre-kod">okumino</span><p>Bu şifreyi Okumino’daki “Şifreyi yaz” kutusuna yaz.</p></div><!-- /CTF ŞİFRE -->
+          <!-- CTF ŞİFRE --><div class="ctf-sifre"><p>Şifreniz:</p><span class="sifre-kod">okumino</span><p>Bu şifreyi Okumino’daki “Şifreyi yaz” kutusuna yazın.</p></div><!-- /CTF ŞİFRE -->
         </div>
       </section>
     </div>
@@ -748,11 +763,11 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
           <path id="rayDolu" d="M42 30 C 80 90, 80 110, 58 140 S 20 220, 42 250 S 80 330, 58 360 S 30 440, 42 470" stroke="#3fa45b" pathLength="100" stroke-dasharray="0 100" style="transition:stroke-dasharray .8s ease"/>
         </svg>
         <button type="button" class="istasyon" data-git="giris"><span class="tas"><img src="img/step14/ikon14_1.webp" alt=""></span><span>Hazırlık</span></button>
-        <button type="button" class="istasyon" data-git="oku" disabled><span class="tas"><img src="img/step14/ikon14_2.webp" alt=""></span><span>Oku</span></button>
+        <button type="button" class="istasyon" data-git="oku" disabled><span class="tas"><img src="img/step14/ikon14_2.webp" alt=""></span><span>Okuyun</span></button>
         <button type="button" class="istasyon" data-git="e1" disabled><span class="tas"><img src="img/step14/ikon14_4.webp" alt=""></span><span>Sorun ve çözüm</span></button>
         <button type="button" class="istasyon" data-git="e2" disabled><span class="tas"><img src="img/step14/ikon14_5.webp" alt=""></span><span>Davetiye</span></button>
         <button type="button" class="istasyon" data-git="e3" disabled><span class="tas"><img src="img/step14/ikon14_6.webp" alt=""></span><span>Sürpriz</span></button>
-        <button type="button" class="istasyon" data-git="e4" disabled><span class="tas"><img src="img/step14/ikon14_7.webp" alt=""></span><span>Kuralı anlat</span></button>
+        <button type="button" class="istasyon" data-git="e4" disabled><span class="tas"><img src="img/step14/ikon14_7.webp" alt=""></span><span>Kuralı anlatın</span></button>
         <button type="button" class="istasyon" data-git="sonuc" disabled><span class="tas"><img src="img/step14/ikon14_3.webp" alt=""></span><span>Sonuç</span></button>
       </div>
     </nav>
@@ -765,7 +780,7 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
         <h2 id="durakBaslik">Dur bakalım!</h2>
         <p class="giris-soru" id="durakSoru"></p>
         <div class="tahmin-buyuk" id="durakSec"></div>
-        <p class="tahmin-cevap">Tahmin et, sonra dinleyip görelim. Puan yok.</p>
+        <p class="tahmin-cevap">Tahmin edin, sonra dinleyip görelim. Puan yok.</p>
       </div>
     </section>
   </div>
@@ -777,7 +792,7 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
   let TAHMIN = null; // giriş ekranındaki tahmin (puanlanmaz)
   const SATIRLAR = ["Takım aynı gün öğle arasında ilk provayı yaptı.", "On sekiz gönüllü öğrenci yeleklerini giyip tebeşirle çizilen tahtanın çevresine dizildi.", "Ancak prova kısa sürede karıştı.", "Herkes aynı anda konuşuyor, bazı öğrenciler ise kaptanlarının yönlendirmesini beklemeden başka noktalara geçiyordu.", "İki öğrenci aynı noktada durmak isteyince tartışma çıktı.", "Defne düdüğü çalıp oyunu durdurdu.", "“Arkadaşlar, bu oyunda taşlar kendi kendine yürümez. Hamleyi yalnızca sırası gelen takımın kaptanı söyler. Diğer takım ise sırasını bekler.” dedi.", "İpek de söz alıp oyundan çıkarılan öğrencilerin kenarda arkadaşlarını alkışlamasını önerdi.", "Öğrenciler önerilen kuralları kabul etti.", "İkinci provada kimse kimsenin sözünü kesmedi ve oyun on dakikada tamamlandı.", "Defne kuralların oyunu bozmadığını, tersine güzelleştirdiğini düşündü.", "\u0000İki Davetiye", "Defne, şenlikten iki gün önce iki davetiye yazdı.", "Birinci davetiyeyi babaannesine verdi.", "Feride Hanım davetiyeyi okuyunca “Ben o kalabalıkta ne yapacağım?” diye sordu.", "Defne, “Dokuztaşı bize sen öğrettin, babaanne. Kumaş tahtayı da getir, merak edenlere oyunu sen anlatırsın.” dedi.", "Feride Hanım torununu kıramadı ve şenliğe gelmeyi kabul etti.", "İkinci davetiyeyi ise İpek anneannesine götürdü. Gülsüm Hanım da şenliğe gelmeyi kabul etti.", "Defne ile İpek, hazırladıkları sürprizden iki büyükanneye de söz etmedi.", "Feride Hanım eski arkadaşının aynı şehirde yaşadığını bilmiyordu.", "Gülsüm Hanım da şenlikte Feride Hanım’ı göreceğinden habersizdi.", "Defne perşembe gecesi heyecandan güçlükle uyudu."];
   const R = 'img/step14/';
-  const CONFIG = {"durak": {"i": 51, "soru": "Defne düdüğü çalıp oyunu durdurdu. Sence ne söyleyecek?", "secenekler": [["📏", "Bir kural önerecek"], ["🏠", "Herkesi eve gönderecek"], ["😠", "Arkadaşlarına bağıracak"]], "kodlar": ["T.D.5.3", "KB2.12", "E3.2"], "u": "U6"}, "giris_kodlar": ["T.O.5.4", "T.O.5.7", "T.D.5.3", "KB2.12", "OB4", "E1.1"], "etkinlikler": [{"id": "e1", "tip": "secim", "ad": "Sorun ve çözüm", "mino": "On dokuzuncu sayfaya bak!", "sorular": [{"soru": "İlk prova neden karıştı?", "dogru": 0, "kartlar": [{"ad": "Herkes aynı anda konuşuyor, bazıları sırasını beklemiyordu"}, {"ad": "Tebeşir bitmişti"}, {"ad": "Yelekler yetmedi"}], "ipucu": "Dördüncü cümleye bak.", "iyi": "Evet! Sıra ve kural yoktu."}, {"soru": "Defne hangi kuralı önerdi?", "dogru": 0, "kartlar": [{"ad": "Hamleyi yalnızca sırası gelen takımın kaptanı söyler"}, {"ad": "En hızlı koşan öğrenci kazanır"}, {"ad": "Herkes istediği noktaya geçer"}], "ipucu": "Defne’nin sözlerine bak.", "iyi": "Evet! Kurallar oyunu güzelleştirdi."}], "kodlar": ["T.O.5.6", "T.D.5.5", "KB2.6", "E3.2", "SDB2.2"], "uygulama": "U7"}, {"id": "e2", "tip": "secim", "ad": "Davetiye", "mino": "Tarih ve saat nasıl yazılır?", "sorular": [{"soru": "Defne davetiyeye şenliğin tarihini yazdı. Hangisi <b>doğru</b> yazılmış?", "dogru": 0, "kartlar": [{"ad": "30 Ekim 2026 Cuma"}, {"ad": "30 ekim 2026 cuma"}, {"ad": "30.ekim.2026 Cuma"}], "ipucu": "Belirli bir tarihteki ay ve gün adları büyük harfle başlar.", "iyi": "Evet! Belirli tarihte ay ve gün adı büyük harfle yazılır."}, {"soru": "Hangisi <b>doğru</b> yazılmış?", "dogru": 0, "kartlar": [{"ad": "Şenlik saat 14.30’da başlıyor."}, {"ad": "Şenlik saat 14,30’da başlıyor."}, {"ad": "Şenlik saat 14 30’da başlıyor."}], "ipucu": "Saat ile dakika nokta ile ayrılır.", "iyi": "Evet! Saat ve dakika arasına nokta konur."}], "kodlar": ["T.Y.5.16", "KB1", "E3.2"], "uygulama": "U12"}, {"id": "e3", "tip": "secim", "ad": "Sürpriz", "mino": "Yirminci sayfaya bak!", "sorular": [{"soru": "Defne ile İpek, hazırladıkları sürprizden iki büyükanneye neden söz etmedi?", "dogru": 0, "kartlar": [{"ad": "Onları şenlikte karşılaştırıp şaşırtmak istiyorlardı"}, {"ad": "Davetiyeleri unutmuşlardı"}, {"ad": "Büyükanneler şenliği sevmiyordu"}], "ipucu": "Feride Hanım, Gülsüm’ün aynı şehirde yaşadığını biliyor muydu?", "iyi": "Evet! İki eski arkadaşı yeniden buluşturacaklardı."}], "kodlar": ["T.O.5.6", "KB2.4", "KB2.12"], "uygulama": "U7"}, {"id": "e4", "tip": "konus", "ad": "Kuralı anlat!", "soru": "Defne gibi arkadaşlarına dev tahtanın kuralını anlat: Hamleyi kim söyler? Diğer takım ne yapar? Oyundan çıkan ne yapar?", "mino": "Düğmeye bas; açık, sakin ve anlaşılır konuş. Ellerinle noktaları göster. Sesin bu cihazdan çıkmaz.", "kodlar": ["T.K.5.1", "T.K.5.7", "T.K.5.8", "T.K.5.20", "T.K.5.17", "SDB2.1"], "uygulama": "U14", "kanit": "ogretmen"}], "oku": true, "soguk": false};
+  const CONFIG = {"durak": {"i": 51, "soru": "Defne düdüğü çalıp oyunu durdurdu. Sizce ne söyleyecek?", "secenekler": [["📏", "Bir kural önerecek"], ["🏠", "Herkesi eve gönderecek"], ["😠", "Arkadaşlarına bağıracak"]], "kodlar": ["T.D.5.3", "KB2.12", "E3.2"], "u": "U6"}, "giris_kodlar": ["T.O.5.4", "T.O.5.7", "T.D.5.3", "KB2.12", "OB4", "E1.1"], "etkinlikler": [{"id": "e1", "tip": "secim", "ad": "Sorun ve çözüm", "mino": "On dokuzuncu sayfaya bakın!", "sorular": [{"soru": "İlk prova neden karıştı?", "dogru": 0, "kartlar": [{"ad": "Herkes aynı anda konuşuyor, bazıları sırasını beklemiyordu"}, {"ad": "Tebeşir bitmişti"}, {"ad": "Yelekler yetmedi"}], "ipucu": "Dördüncü cümleye bakın.", "iyi": "Evet! Sıra ve kural yoktu."}, {"soru": "Defne hangi kuralı önerdi?", "dogru": 0, "kartlar": [{"ad": "Hamleyi yalnızca sırası gelen takımın kaptanı söyler"}, {"ad": "En hızlı koşan öğrenci kazanır"}, {"ad": "Herkes istediği noktaya geçer"}], "ipucu": "Defne’nin sözlerine bakın.", "iyi": "Evet! Kurallar oyunu güzelleştirdi."}], "kodlar": ["T.O.5.6", "T.D.5.5", "KB2.6", "E3.2", "SDB2.2"], "uygulama": "U7"}, {"id": "e2", "tip": "secim", "ad": "Davetiye", "mino": "Tarih ve saat nasıl yazılır?", "sorular": [{"soru": "Defne davetiyeye şenliğin tarihini yazdı. Hangisi <b>doğru</b> yazılmış?", "dogru": 0, "kartlar": [{"ad": "30 Ekim 2026 Cuma"}, {"ad": "30 ekim 2026 cuma"}, {"ad": "30.ekim.2026 Cuma"}], "ipucu": "Belirli bir tarihteki ay ve gün adları büyük harfle başlar.", "iyi": "Evet! Belirli tarihte ay ve gün adı büyük harfle yazılır."}, {"soru": "Hangisi <b>doğru</b> yazılmış?", "dogru": 0, "kartlar": [{"ad": "Şenlik saat 14.30’da başlıyor."}, {"ad": "Şenlik saat 14,30’da başlıyor."}, {"ad": "Şenlik saat 14 30’da başlıyor."}], "ipucu": "Saat ile dakika nokta ile ayrılır.", "iyi": "Evet! Saat ve dakika arasına nokta konur."}], "kodlar": ["T.Y.5.16", "KB1", "E3.2"], "uygulama": "U12"}, {"id": "e3", "tip": "secim", "ad": "Sürpriz", "mino": "Yirminci sayfaya bakın!", "sorular": [{"soru": "Defne ile İpek, hazırladıkları sürprizden iki büyükanneye neden söz etmedi?", "dogru": 0, "kartlar": [{"ad": "Onları şenlikte karşılaştırıp şaşırtmak istiyorlardı"}, {"ad": "Davetiyeleri unutmuşlardı"}, {"ad": "Büyükanneler şenliği sevmiyordu"}], "ipucu": "Feride Hanım, Gülsüm’ün aynı şehirde yaşadığını biliyor muydu?", "iyi": "Evet! İki eski arkadaşı yeniden buluşturacaklardı."}], "kodlar": ["T.O.5.6", "KB2.4", "KB2.12"], "uygulama": "U7"}, {"id": "e4", "tip": "konus", "ad": "Kuralı anlatın!", "soru": "Defne gibi arkadaşlarına dev tahtanın kuralını anlatın: Hamleyi kim söyler? Diğer takım ne yapar? Oyundan çıkan ne yapar?", "mino": "Düğmeye bas; açık, sakin ve anlaşılır konuş. Ellerinle noktaları göster. Sesin bu cihazdan çıkmaz.", "kodlar": ["T.K.5.1", "T.K.5.7", "T.K.5.8", "T.K.5.20", "T.K.5.17", "SDB2.1"], "uygulama": "U14", "kanit": "ogretmen"}], "oku": true, "soguk": false};
 
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -819,6 +834,7 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
   let yazi = 0;
   const satirBox = $('#satirlar');
   function sigdir() {
+    if (matchMedia('(max-width:560px)').matches) { [satirBox, $('#satirlarSen')].forEach(b => b && b.style.removeProperty('--sigdir')); window.kutuIpucu && window.kutuIpucu(); return; }   // telefonda küçültme yok, kutu kayar (kutu_kaydir.py)
     if ($('#p-oku').hidden) return;
     satirBox.style.removeProperty('--sigdir'); if (yazi !== 0 && satirBox._taban) { satirBox.style.setProperty('--sigdir', Math.max(12, satirBox._taban + yazi * 2) + 'px'); return; }
     let px = parseFloat(getComputedStyle(satirBox).fontSize);
@@ -873,7 +889,7 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
   $$('.metne-bak').forEach(b => b.onclick = () => {
     const etk = b.closest('.etk'), c = etk.querySelector('.cekmece'), ust = etk.querySelector('.etk-ust');
     c.style.top = (ust.offsetTop + ust.offsetHeight + 6) + 'px';
-    c.hidden = !c.hidden; b.textContent = c.hidden ? '📖 Metne bak' : '✕ Metni kapat'; cal('tik');
+    c.hidden = !c.hidden; b.textContent = c.hidden ? '📖 Metne bakın' : '✕ Metni kapat'; cal('tik');
     if (!c.hidden) METIN_ACMA++;
   });
 
@@ -925,7 +941,7 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
         const t = ses.currentTime; let k = -1; while (k + 1 < OKUMA_ZAMAN.length && OKUMA_ZAMAN[k + 1] <= t) k++;
         // Dinleme durağı: belirlenen kelime bitince anlatıcı durur, çocuk tahmin eder (puansız)
         if (CONFIG.durak && !durakGecti && k > CONFIG.durak.i) {
-          durakGecti = true; ses.pause(); cancelAnimationFrame(raf); isaretle(CONFIG.durak.i); durum(false, 'Devam et');
+          durakGecti = true; ses.pause(); cancelAnimationFrame(raf); isaretle(CONFIG.durak.i); durum(false, 'Devam edin');
           durakAc(() => btn.click()); return;
         }
         isaretle(k);
@@ -940,17 +956,17 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
     btn.onclick = () => {
       if (ses.paused) {
         if (ses.ended || ses.currentTime === 0) { ses.currentTime = 0; DINLEME.baslatma++; }
-        ses.play().then(() => { durum(true, 'Durdur'); cancelAnimationFrame(raf); dongu(); }).catch(() => durum(false, 'Dinle'));
-      } else { ses.pause(); cancelAnimationFrame(raf); durum(false, 'Devam et'); }
+        ses.play().then(() => { durum(true, 'Durdurun'); cancelAnimationFrame(raf); dongu(); }).catch(() => durum(false, 'Dinleyin'));
+      } else { ses.pause(); cancelAnimationFrame(raf); durum(false, 'Devam edin'); }
     };
     ses.addEventListener('ended', () => {
       cancelAnimationFrame(raf);
-      const bitir = () => { DINLEME.tamamlama++; isaretle(-1); durum(false, 'Yeniden dinle'); };
+      const bitir = () => { DINLEME.tamamlama++; isaretle(-1); durum(false, 'Yeniden dinleyin'); };
       // durak son kelimedeyse 'k > i' hiç olmaz: ses bitince durağı aç (durak_son.py)
-      if (CONFIG.durak && !durakGecti) { durakGecti = true; isaretle(CONFIG.durak.i); durum(false, 'Yeniden dinle'); durakAc(bitir); return; }
+      if (CONFIG.durak && !durakGecti) { durakGecti = true; isaretle(CONFIG.durak.i); durum(false, 'Yeniden dinleyin'); durakAc(bitir); return; }
       bitir();
     });
-    window.__okumaDur = () => { if (!ses.paused) { ses.pause(); cancelAnimationFrame(raf); durum(false, 'Devam et'); } };
+    window.__okumaDur = () => { if (!ses.paused) { ses.pause(); cancelAnimationFrame(raf); durum(false, 'Devam edin'); } };
   })();
 
   // ===== Patika =====
@@ -1044,8 +1060,8 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
     const tuttu = onceki === t.dogru;
     EKSTRA.push({ madde: 'tahmin_kontrol', kodlar: ['T.O.5.4', 'T.Y.5.6', 'KB2.12'], uygulama: 'U5', kanit: 'davranis', deger: { onceki, tuttu } });
     return !onceki ? 'Doğru! Mino’ya göre bu, sözlerin kitabı.'
-      : tuttu ? `Adım ${t.adim}’de de “${onceki}” demiştin. Tahminin tuttu! 🎉`
-      : `Adım ${t.adim}’de “${onceki}” demiştin. Tahminler değişebilir, bu çok normal!`;
+      : tuttu ? `Adım ${t.adim}’de de “${onceki}” demiştiniz. Tahmininiz tuttu! 🎉`
+      : `Adım ${t.adim}’de “${onceki}” demiştiniz. Tahminler değişebilir, bu çok normal!`;
   }
 
   function secimKur(e) {
@@ -1132,7 +1148,7 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
     yuvaHtml: i => `<button type="button" class="yuva" aria-label="${i + 1}. harf"></button>`,
     kartHtml_: k => `<button type="button" class="harf" data-k="${k.i}">${k.t}</button>`,
     ipucu: y => y.some((h, i) => h === 'I' && e.cevap[i] === 'İ') ? 'Neredeyse! Bu kelimedeki i harfinin üstünde nokta var: İ.'
-      : `Kırmızı kutulara bir daha bak. Kelime ${e.ilk} harfiyle başlıyor.`
+      : `Kırmızı kutulara bir daha bakın. Kelime ${e.ilk} harfiyle başlıyor.`
   });
   // Kelime kartları: kartlar sırayla cümleye eklenir, eklenen karta dokununca geri çıkar; çeldirici kartlar var.
   function kelimeKur(e) {
@@ -1198,24 +1214,24 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
       if (bitti) return; bitti = true; kapat();
       [k, $(`#${e.id}Bitti`), $(`#${e.id}Atla`)].forEach(b => b.disabled = true);
       EKSTRA.push({ madde: `${e.id}.konus`, kodlar: e.kodlar, uygulama: e.uygulama, kanit: 'ogretmen', deger: V });
-      mino(`#${e.id}Mino`, V.kayit_sn ? 'Teşekkürler! Cevabını öğretmenin de dinleyebilir.' : 'Tamam! Cevabını öğretmenine de söyleyebilirsin.', 'iyi');
+      mino(`#${e.id}Mino`, V.kayit_sn ? 'Teşekkürler! Cevabını öğretmenin de dinleyebilir.' : 'Tamam! Cevabınızı öğretmeninize de söyleyebilirsiniz.', 'iyi');
       sonraki(e.id, 600);
     };
     const durdur = () => { clearInterval(saat); if (rec && rec.state === 'recording') rec.stop(); };
     k.onclick = async () => {
       if (rec && rec.state === 'recording') { durdur(); return; }
       try { akis = akis || await navigator.mediaDevices.getUserMedia({ audio: true }); V.mikrofon = true; }
-      catch (x) { V.mikrofon = false; mino(`#${e.id}Mino`, 'Mikrofon açılamadı. Cevabını öğretmenine söyleyebilirsin.', 'dur'); $(`#${e.id}Atla`).textContent = 'Devam et →'; return; }
+      catch (x) { V.mikrofon = false; mino(`#${e.id}Mino`, 'Mikrofon açılamadı. Cevabınızı öğretmeninize söyleyebilirsiniz.', 'dur'); $(`#${e.id}Atla`).textContent = 'Devam edin →'; return; }
       if (V.kayit_sn) V.tekrar++;
       parca = []; rec = new MediaRecorder(akis); rec.ondataavailable = x => parca.push(x.data);
       rec.onstop = () => {
         V.kayit_sn = +((performance.now() - t0) / 1000).toFixed(1);
         ses.src = URL.createObjectURL(new Blob(parca, { type: rec.mimeType })); ses.hidden = false; sure.hidden = true;
-        k.textContent = '🎙️ Yeniden kaydet'; k.classList.replace('kirmizi', 'turuncu'); $(`#${e.id}Bitti`).hidden = false;
-        mino(`#${e.id}Mino`, 'Harika! Kendini dinleyebilirsin.', 'iyi');
+        k.textContent = '🎙️ Yeniden kaydedin'; k.classList.replace('kirmizi', 'turuncu'); $(`#${e.id}Bitti`).hidden = false;
+        mino(`#${e.id}Mino`, 'Harika! Kendinizi dinleyebilirsiniz.', 'iyi');
       };
       rec.start(); t0 = performance.now(); cal('tik');
-      k.textContent = '⏹ Bitir'; k.classList.replace('turuncu', 'kirmizi'); sure.hidden = false; sure.textContent = '● 0 sn';
+      k.textContent = '⏹ Bitirin'; k.classList.replace('turuncu', 'kirmizi'); sure.hidden = false; sure.textContent = '● 0 sn';
       saat = setInterval(() => { const sn = Math.floor((performance.now() - t0) / 1000); sure.textContent = `● ${sn} sn`; if (sn >= 30) durdur(); }, 250);
     };
     ses.onplay = () => { V.dinledi = true; };
@@ -1236,7 +1252,7 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
         else mino(`#${e.id}Mino`, `Doğru! ${kalan.size} yanlış daha var.`, 'iyi');
       } else if (!b.classList.contains('dogru')) {
         b.classList.add('yanlis'); yanlisCevap(q); setTimeout(() => b.classList.remove('yanlis'), 600);
-        mino(`#${e.id}Mino`, 'Bu sözcük doğru yazılmış. Büyük harflere ve noktalara dikkat et.', 'dur');
+        mino(`#${e.id}Mino`, 'Bu sözcük doğru yazılmış. Büyük harflere ve noktalara dikkat edin.', 'dur');
       }
     });
   }
@@ -1284,5 +1300,25 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
   git('giris');
 })();
 </script>
+<script>/* kutu_kaydir.py */
+(() => {
+  const tel = () => matchMedia('(max-width:560px)').matches;
+  const kutular = ['#satirlar', '#satirlarSen'].map(s => document.querySelector(s)).filter(Boolean);
+  const ipucu = new Map();
+  kutular.forEach(b => {
+    const d = document.createElement('button'); d.type = 'button'; d.className = 'kaydir-ipucu'; d.hidden = true;
+    d.textContent = '↓ Kaydırın'; d.setAttribute('aria-label', 'Metnin devamı için aşağı kaydırın');
+    d.onclick = () => b.scrollBy({ top: b.clientHeight * 0.7, behavior: 'smooth' });
+    b.after(d); ipucu.set(b, d);
+    b.addEventListener('scroll', () => window.kutuIpucu(), { passive: true });
+    if (window.ResizeObserver) new ResizeObserver(() => window.kutuIpucu()).observe(b);
+  });
+  window.kutuIpucu = () => kutular.forEach(b => {
+    const devami = tel() && b.offsetParent !== null && b.scrollHeight - b.scrollTop - b.clientHeight > 6;
+    b.classList.toggle('devami', devami); ipucu.get(b).hidden = !devami;
+  });
+  addEventListener('resize', window.kutuIpucu); window.kutuIpucu();
+})();
+/* kutu_kaydir.py son */</script>
 </body>
 </html>
