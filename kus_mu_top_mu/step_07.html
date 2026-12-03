@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Adım 7 · Söz sırası · Kuş mu, Top mu?</title>
+<title>Adım 7 · Söz Sırası · Kuş mu Top mu?</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800&display=swap');
 :root{
@@ -541,12 +541,12 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
 /*CTF*/.ctf-sifre{display:flex; flex-direction:column; align-items:center; gap:6px; margin-top:4px}.ctf-sifre p{margin:0; font:700 clamp(14px,2.1vh,17px) var(--okuma); color:var(--murekkep)}@media (max-height:700px){#sonucKutu .ozet{display:none} #sonucKutu img.mino-b{height:64px} #sonucKutu .sifre-kod{font-size:22px; padding:4px 16px}}</style>
 </head>
 <body>
-<article class="kabuk" aria-label="Adım 7: Söz sırası">
+<article class="kabuk" aria-label="Adım 7: Söz Sırası">
   <header class="ust">
     <div class="ust-sol">
       <img class="ikon" src="img/okumino_ikon.png" alt="" onerror="this.remove()">
       <span class="adim-rozet">Adım 7 / 18</span>
-      <span class="kitap-adi">Söz sırası<small>Kuş mu, Top mu?</small></span>
+      <span class="kitap-adi">Söz Sırası<small>Kuş mu Top mu?</small></span>
     </div>
     <div class="araclar">
       <span class="damla" id="damla" title="Topladığın damlalar">💧 <b id="damlaSay">0</b>&nbsp;/&nbsp;<span id="damlaMaks">20</span></span>
@@ -574,7 +574,7 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
           <img class="giris-bg" src="img/s07.webp" alt="Sınıfta Duru bağırıyor, Efe yerine oturuyor, Duru’nun sırasının altına bir top düşüyor">
           <div class="giris-kart">
             <span class="hazirlik-rozet">🎒 Hazırlık · Okumadan önce</span>
-            <h2>Başlık: Söz sırası</h2>
+            <h2>Başlık: Söz Sırası</h2>
             <p class="giris-bilgi"><img src="img/mino_selam.webp" alt=""><span>Resme ve başlığa bak. Bu bir soru değil, sadece bir <b>tahmin</b>. Puan yok.</span></p>
             <p class="giris-soru">Sence bu sayfada ne olacak?</p>
             <div class="tahmin-buyuk" id="tahminSec">
@@ -594,16 +594,16 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
           <div class="oku-resim"><img src="img/s07.webp" alt="Sınıfta Duru bağırıyor, Efe yerine oturuyor, Duru’nun sırasının altına bir top düşüyor"></div>
           <div class="oku-sag">
             <div class="baslik-satir">
-              <h1 class="bolum-baslik" id="bolumBaslik"><span class="no">7.</span> Söz sırası</h1>
+              <h1 class="bolum-baslik" id="bolumBaslik"><span class="no">7.</span> Söz Sırası</h1>
               <button type="button" class="dinle-btn" id="dinleBtn" aria-pressed="false"><i>▶</i><span>Dinle</span></button>
             </div>
             <div class="satirlar" id="satirlar">
-              <p>Kaan Öğretmen sınıfa bir <span class="kelime" tabindex="0" data-kelime="bilmece" data-anlam="Cevabı düşünülerek bulunan eğlenceli soru.">bilmece</span> sordu.</p>
-              <p>Efe parmak kaldırdı ve cevap vermeye başladı.</p>
-              <p>Duru <span class="kelime" tabindex="0" data-kelime="sabırsızlandı" data-anlam="Beklemekten sıkıldı, acele etti.">sabırsızlandı</span>, Efe’nin sözünü kesti.</p>
+              <p>Kaan Öğretmen öğrencilere bir <span class="kelime" tabindex="0" data-kelime="bilmece" data-anlam="Cevabı düşünülerek bulunan eğlenceli soru.">bilmece</span> sordu.</p>
+              <p>Efe parmak kaldırıp cevap vermeye başladı.</p>
+              <p>Duru <span class="kelime" tabindex="0" data-kelime="sabırsızlanıp" data-anlam="Beklemekten sıkılıp acele ederek.">sabırsızlanıp</span> Efe’nin sözünü kesti.</p>
               <p>“Sus, ben biliyorum!” diye bağırdı.</p>
-              <p>Efe sessizce yerine oturdu, yanakları kızardı.</p>
-              <p>Duru’nun sırasının altına buruşuk bir top daha düştü.</p>
+              <p>Efe’nin yanakları kızardı. Hiçbir şey söylemeden yerine oturdu.</p>
+              <p>Duru’nun sırasının altına buruşuk bir kâğıt top daha düştü.</p>
             </div>
             <div class="sozluk" id="sozluk" hidden></div>
             <audio id="okumaSes" src="ses/s07.mp3" preload="auto"></audio>
@@ -723,9 +723,9 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
 (() => {
   const ADIM = 7;
   let TAHMIN = null; // giriş ekranındaki tahmin (puanlanmaz)
-  const SATIRLAR = ["Kaan Öğretmen sınıfa bir bilmece sordu.", "Efe parmak kaldırdı ve cevap vermeye başladı.", "Duru sabırsızlandı, Efe’nin sözünü kesti.", "“Sus, ben biliyorum!” diye bağırdı.", "Efe sessizce yerine oturdu, yanakları kızardı.", "Duru’nun sırasının altına buruşuk bir top daha düştü."];
+  const SATIRLAR = ["Kaan Öğretmen öğrencilere bir bilmece sordu.", "Efe parmak kaldırıp cevap vermeye başladı.", "Duru sabırsızlanıp Efe’nin sözünü kesti.", "“Sus, ben biliyorum!” diye bağırdı.", "Efe’nin yanakları kızardı. Hiçbir şey söylemeden yerine oturdu.", "Duru’nun sırasının altına buruşuk bir kâğıt top daha düştü."];
   const R = 'img/step07/';
-  const CONFIG = {"durak": {"i": 19, "soru": "Duru, Efe’nin sözünü kesti. Sence ne diyecek?", "secenekler": [["🗣️", "“Sus, ben biliyorum!”"], ["🙋", "“Söz sende, Efe.”"], ["🤫", "Hiçbir şey"]], "kodlar": ["T.D.2.2.ç", "KB2.12", "E3.2"]}, "giris_kodlar": ["T.O.2.2.c", "KB2.11", "KB2.12", "OB4", "E1.1"], "etkinlikler": [{"id": "e1", "tip": "secim", "ad": "Kim?", "mino": "Metne bak, kimdi?", "sorular": [{"soru": "Sınıfa bilmeceyi <b>kim</b> sordu?", "dogru": 0, "kartlar": [{"ad": "Kaan Öğretmen"}, {"ad": "Efe"}, {"ad": "Duru"}], "ipucu": "İlk cümleye bak.", "iyi": "Evet! Bilmeceyi Kaan Öğretmen sordu."}, {"soru": "Parmak kaldırıp cevap vermeye <b>kim</b> başladı?", "dogru": 0, "kartlar": [{"ad": "Efe"}, {"ad": "Duru"}, {"ad": "Lale"}], "ipucu": "İkinci cümleye bak.", "iyi": "Evet! Söz sırası Efe’deydi."}], "kodlar": ["T.O.2.3.a", "KB1"], "uygulama": "U10"}, {"id": "e2", "tip": "secim", "ad": "Nasıl hissetti?", "mino": "Efe’nin yüzünü düşün!", "sorular": [{"soru": "Efe sessizce oturdu, <b>yanakları kızardı</b>. Efe nasıl hissetti?", "dogru": 0, "kartlar": [{"ad": "Utandı, üzüldü", "emo": "😳"}, {"ad": "Çok sevindi", "emo": "😄"}, {"ad": "Uykusu geldi", "emo": "😴"}], "ipucu": "Sözü kesilen biri ne hisseder?", "iyi": "Evet! Sözü kesilince Efe utandı ve üzüldü."}], "kodlar": ["SDB1.1", "KB2.10"], "uygulama": "U11"}, {"id": "e3", "tip": "ikili", "ad": "Söz sırası", "soru": "Sınıfta konuşurken hangisi doğru davranış?", "etiketler": [["👍", "Doğru"], ["👎", "Yanlış"]], "satirlar": [{"t": "Parmak kaldırıp sıramı beklerim.", "c": 0, "not_": "Sıra beklemek kibarlıktır."}, {"t": "Arkadaşımın sözünü keserim.", "c": 1, "not_": "Söz kesmek kırıcıdır."}, {"t": "Konuşanı sonuna kadar dinlerim.", "c": 0, "not_": "Dinlemek saygıdır."}, {"t": "“Sus!” diye bağırırım.", "c": 1, "not_": "Bağırmak arkadaşımızı üzer."}], "ipucu": "Sen konuşurken biri böyle yapsa sevinir miydin?", "bitti": "Hepsini bildin! Söz sırası herkesin hakkı.", "kodlar": ["T.D.2.2.c", "T.K.2.3.ç", "D14.3", "KB2.7"], "uygulama": "U5"}, {"id": "e4", "tip": "kelime", "ad": "Cümle kur!", "soru": "Duru ne yaptı? Kartlarla bir cümle kur.", "kartlar": ["Duru", "Efe’nin", "sözünü", "kesti.", "dinledi.", "Lale’nin"], "cevap": ["Duru", "Efe’nin", "sözünü", "kesti."], "ipuclari": {"dinledi.": "Duru Efe’yi dinledi mi? Metne bak: “Sus, ben biliyorum!”", "Lale’nin": "Cevap veren kimdi? Lale mi, Efe mi?"}, "ipucu": "Cümle kimin adıyla başlar? Kim ne yaptı?", "bitti": "Evet! Duru sözü kesti, bir top daha düştü.", "kodlar": ["T.Y.2.2.f", "T.Y.2.3.c", "KB1", "KB2.13"], "uygulama": "U11", "kanit": "uretim"}]};
+  const CONFIG = {"durak": {"i": 18, "soru": "Duru, Efe’nin sözünü kesti. Sence ne diyecek?", "secenekler": [["🗣️", "“Sus, ben biliyorum!”"], ["🙋", "“Söz sende, Efe.”"], ["🤫", "Hiçbir şey"]], "kodlar": ["T.D.2.2.ç", "KB2.12", "E3.2"]}, "giris_kodlar": ["T.O.2.2.c", "KB2.11", "KB2.12", "OB4", "E1.1"], "etkinlikler": [{"id": "e1", "tip": "secim", "ad": "Kim?", "mino": "Metne bak, kimdi?", "sorular": [{"soru": "Öğrencilere bilmeceyi <b>kim</b> sordu?", "dogru": 0, "kartlar": [{"ad": "Kaan Öğretmen"}, {"ad": "Efe"}, {"ad": "Duru"}], "ipucu": "İlk cümleye bak.", "iyi": "Evet! Bilmeceyi Kaan Öğretmen sordu."}, {"soru": "Parmak kaldırıp cevap vermeye <b>kim</b> başladı?", "dogru": 0, "kartlar": [{"ad": "Efe"}, {"ad": "Duru"}, {"ad": "Lale"}], "ipucu": "İkinci cümleye bak.", "iyi": "Evet! Söz sırası Efe’deydi."}], "kodlar": ["T.O.2.3.a", "KB1"], "uygulama": "U10"}, {"id": "e2", "tip": "secim", "ad": "Nasıl hissetti?", "mino": "Efe’nin yüzünü düşün!", "sorular": [{"soru": "Efe’nin <b>yanakları kızardı</b>. Hiçbir şey söylemeden yerine oturdu. Efe nasıl hissetti?", "dogru": 0, "kartlar": [{"ad": "Utandı, üzüldü", "emo": "😳"}, {"ad": "Çok sevindi", "emo": "😄"}, {"ad": "Uykusu geldi", "emo": "😴"}], "ipucu": "Sözü kesilen biri ne hisseder?", "iyi": "Evet! Sözü kesilince Efe utandı ve üzüldü."}], "kodlar": ["SDB1.1", "KB2.10"], "uygulama": "U11"}, {"id": "e3", "tip": "ikili", "ad": "Söz sırası", "soru": "Sınıfta konuşurken hangisi doğru davranış?", "etiketler": [["👍", "Doğru"], ["👎", "Yanlış"]], "satirlar": [{"t": "Parmak kaldırıp sıramı beklerim.", "c": 0, "not_": "Sıra beklemek kibarlıktır."}, {"t": "Arkadaşımın sözünü keserim.", "c": 1, "not_": "Söz kesmek kırıcıdır."}, {"t": "Konuşanı sonuna kadar dinlerim.", "c": 0, "not_": "Dinlemek saygıdır."}, {"t": "“Sus!” diye bağırırım.", "c": 1, "not_": "Bağırmak arkadaşımızı üzer."}], "ipucu": "Sen konuşurken biri böyle yapsa sevinir miydin?", "bitti": "Hepsini bildin! Söz sırası herkesin hakkı.", "kodlar": ["T.D.2.2.c", "T.K.2.3.ç", "D14.3", "KB2.7"], "uygulama": "U5"}, {"id": "e4", "tip": "kelime", "ad": "Cümle kur!", "soru": "Duru ne yaptı? Kartlarla bir cümle kur.", "kartlar": ["Duru", "Efe’nin", "sözünü", "kesti.", "dinledi.", "Lale’nin"], "cevap": ["Duru", "Efe’nin", "sözünü", "kesti."], "ipuclari": {"dinledi.": "Duru Efe’yi dinledi mi? Metne bak: “Sus, ben biliyorum!”", "Lale’nin": "Cevap veren kimdi? Lale mi, Efe mi?"}, "ipucu": "Cümle kimin adıyla başlar? Kim ne yaptı?", "bitti": "Evet! Duru sözü kesti, bir top daha düştü.", "kodlar": ["T.Y.2.2.f", "T.Y.2.3.c", "KB1", "KB2.13"], "uygulama": "U11", "kanit": "uretim"}]};
 
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -828,7 +828,7 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
   // ===== SESLİ OKUMA: Vids anlatıcısı + kelime takibi =====
   // OKUMA_ZAMAN: ekrandaki her kelimenin (başlık dahil, bölüm numarası hariç) sesteki başlangıç saniyesi.
   // ses/vids/zamanla.py doldurur.
-  const OKUMA_ZAMAN = /*ZAMAN*/[0.14,0.8,2.06,2.28,2.8,3.22,3.42,3.78,4.92,4.94,5.4,5.84,6.02,6.3,6.6,7.86,7.96,9.08,9.52,9.98,11.22,11.42,11.76,12.26,12.5,14.4,14.82,15.4,15.78,16.58,17.02,18.28,18.66,19.14,19.56,20.06,20.28,20.42,20.66]/*ZAMAN*/;
+  const OKUMA_ZAMAN = /*ZAMAN*/[0.25,0.45,1.59,1.83,2.35,3.05,3.27,3.65,4.73,4.83,5.25,5.71,6.09,6.39,7.57,7.85,8.67,9.03,9.47,10.71,11.23,11.51,12.21,12.59,13.71,14.07,14.61,15.71,16.13,16.29,16.85,17.31,17.79,18.91,19.49,19.89,20.29,20.53,20.83,20.89,21.15]/*ZAMAN*/;
   const DINLEME = { baslatma: 0, tamamlama: 0 };
   (function () {
     const metinler = [];
@@ -852,6 +852,7 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
       n.replaceWith(frag);
     });
     const ses = $('#okumaSes'), btn = $('#dinleBtn');
+    if (!ses || !btn || !OKUMA_ZAMAN) { if (btn) btn.remove(); return; }   // metne ait anlatım yok: Dinle yok
     if (OKUMA_ZAMAN && OKUMA_ZAMAN.length !== i + 1) console.warn('Okuma zamanı kelime sayısını tutmuyor', OKUMA_ZAMAN.length, i + 1);
     let su = -1, raf = 0;
     const isaretle = k => {

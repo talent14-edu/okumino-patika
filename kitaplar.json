@@ -1,9 +1,30 @@
 [
   {
     "klasor": "kus_mu_top_mu",
-    "baslik": "Kuş mu, Top mu?",
+    "baslik": "Kuş mu Top mu?",
     "sinif": "2. sınıf",
     "kapak": "img/s01.webp",
-    "ozet": "Duru, kapağında tilki olan küçük turuncu bir kitap bulur. Hikâyeyi oku ve adım adım oyna."
+    "ozet": "Duru, kapağında tilki olan küçük turuncu bir kitap bulur. Hikâyeyi okuyun ve adım adım oynayın."
+  },
+  {
+    "klasor": "pusula",
+    "baslik": "Kuzeyi Göstermeyen Pusula",
+    "sinif": "3. sınıf",
+    "kapak": "img/kapak.webp",
+    "ozet": "Kerem, dedesinin pusulasının kuzeyi değil iyiliği gösterdiğini keşfeder. Hikâyeyi okuyun ve adım adım oynayın."
+  },
+  {
+    "klasor": "dokuztas",
+    "baslik": "Dokuzuncu Taş",
+    "sinif": "5. sınıf",
+    "kapak": "img/kapak.webp",
+    "ozet": "Defne, eksik bir taşın peşinde ekransız bir oyunun ve dostluğun değerini keşfeder. Hikâyeyi okuyun ve adım adım oynayın."
+  },
+  {
+    "klasor": "robot",
+    "baslik": "Etekleri Zil Çalan Robot",
+    "sinif": "6. sınıf",
+    "kapak": "img/kapak.webp",
+    "ozet": "Çağan, ev robotu Homi'ye duyguları ve mânileri öğretir. Hikâyeyi okuyun ve adım adım oynayın."
   }
 ]

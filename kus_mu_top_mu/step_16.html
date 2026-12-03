@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Adım 16 · Son top · Kuş mu, Top mu?</title>
+<title>Adım 16 · Son Top · Kuş mu Top mu?</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800&display=swap');
 :root{
@@ -541,12 +541,12 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
 /*CTF*/.ctf-sifre{display:flex; flex-direction:column; align-items:center; gap:6px; margin-top:4px}.ctf-sifre p{margin:0; font:700 clamp(14px,2.1vh,17px) var(--okuma); color:var(--murekkep)}@media (max-height:700px){#sonucKutu .ozet{display:none} #sonucKutu img.mino-b{height:64px} #sonucKutu .sifre-kod{font-size:22px; padding:4px 16px}}</style>
 </head>
 <body>
-<article class="kabuk" aria-label="Adım 16: Son top">
+<article class="kabuk" aria-label="Adım 16: Son Top">
   <header class="ust">
     <div class="ust-sol">
       <img class="ikon" src="img/okumino_ikon.png" alt="" onerror="this.remove()">
       <span class="adim-rozet">Adım 16 / 18</span>
-      <span class="kitap-adi">Son top<small>Kuş mu, Top mu?</small></span>
+      <span class="kitap-adi">Son Top<small>Kuş mu Top mu?</small></span>
     </div>
     <div class="araclar">
       <span class="damla" id="damla" title="Topladığın damlalar">💧 <b id="damlaSay">0</b>&nbsp;/&nbsp;<span id="damlaMaks">20</span></span>
@@ -574,7 +574,7 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
           <img class="giris-bg" src="img/s16.webp" alt="Gece odasında son büyük top, Duru turuncu kitabı yavaşça açıyor">
           <div class="giris-kart">
             <span class="hazirlik-rozet">🎒 Hazırlık · Okumadan önce</span>
-            <h2>Başlık: Son top</h2>
+            <h2>Başlık: Son Top</h2>
             <p class="giris-bilgi"><img src="img/mino_selam.webp" alt=""><span>Resme ve başlığa bak. Bu bir soru değil, sadece bir <b>tahmin</b>. Puan yok.</span></p>
             <p class="giris-soru">Sence son topta hangi söz yazıyor?</p>
             <div class="tahmin-buyuk" id="tahminSec">
@@ -594,15 +594,15 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
           <div class="oku-resim"><img src="img/s16.webp" alt="Gece odasında son büyük top, Duru turuncu kitabı yavaşça açıyor"></div>
           <div class="oku-sag">
             <div class="baslik-satir">
-              <h1 class="bolum-baslik" id="bolumBaslik"><span class="no">16.</span> Son top</h1>
+              <h1 class="bolum-baslik" id="bolumBaslik"><span class="no">16.</span> Son Top</h1>
               <button type="button" class="dinle-btn" id="dinleBtn" aria-pressed="false"><i>▶</i><span>Dinle</span></button>
             </div>
             <div class="satirlar" id="satirlar">
-              <p>Akşam odasında tek bir top kalmıştı.</p>
-              <p>En büyük ve en buruşuk top oydu.</p>
-              <p>Üstünde <span class="kelime" tabindex="0" data-kelime="silik" data-anlam="Zor okunan, soluk.">silik</span> bir yazı vardı: “Git başımdan!”</p>
-              <p>Duru turuncu kitabı yavaşça açtı.</p>
-              <p>“Mino, sana çok kızdım ama sen bana yardım ettin.</p>
+              <p>Akşam olduğunda Duru’nun odasında tek bir kâğıt top kalmıştı.</p>
+              <p>Üstelik bu, topların en büyüğü ve en buruşuğuydu.</p>
+              <p>Üzerinde <span class="kelime" tabindex="0" data-kelime="silik" data-anlam="Zor okunan, soluk.">silik</span> harflerle yazılmış bir söz vardı: “Git başımdan!”</p>
+              <p>Duru turuncu kitabın kapağını yavaşça açtı.</p>
+              <p>“Mino, sana kızıp kaba konuştum. Oysa sen bana yardım etmeye çalışıyordun.</p>
               <p>Özür dilerim.”</p>
             </div>
             <div class="sozluk" id="sozluk" hidden></div>
@@ -727,9 +727,9 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
 (() => {
   const ADIM = 16;
   let TAHMIN = null; // giriş ekranındaki tahmin (puanlanmaz)
-  const SATIRLAR = ["Akşam odasında tek bir top kalmıştı.", "En büyük ve en buruşuk top oydu.", "Üstünde silik bir yazı vardı: “Git başımdan!”", "Duru turuncu kitabı yavaşça açtı.", "“Mino, sana çok kızdım ama sen bana yardım ettin.", "Özür dilerim.”"];
+  const SATIRLAR = ["Akşam olduğunda Duru’nun odasında tek bir kâğıt top kalmıştı.", "Üstelik bu, topların en büyüğü ve en buruşuğuydu.", "Üzerinde silik harflerle yazılmış bir söz vardı: “Git başımdan!”", "Duru turuncu kitabın kapağını yavaşça açtı.", "“Mino, sana kızıp kaba konuştum. Oysa sen bana yardım etmeye çalışıyordun.", "Özür dilerim.”"];
   const R = 'img/step16/';
-  const CONFIG = {"durak": {"i": 26, "soru": "Duru turuncu kitabı açtı. Sence Mino’ya ne diyecek?", "secenekler": [["🙏", "Özür dileyecek"], ["😠", "Yine kızacak"], ["🤐", "Hiçbir şey demeyecek"]], "kodlar": ["T.D.2.2.ç", "KB2.12", "E3.2"]}, "giris_kodlar": ["T.O.2.2.c", "KB2.11", "KB2.12", "OB4", "E1.1"], "etkinlikler": [{"id": "e1", "tip": "secim", "ad": "Neden?", "mino": "Düşün ve hatırla!", "sorular": [{"soru": "Son top <b>neden</b> en büyük ve en buruşuk toptu?", "dogru": 0, "kartlar": [{"ad": "En kızgın sözdü"}, {"ad": "En eski toptu"}, {"ad": "Mino onu büyüttü"}], "ipucu": "Duru bu sözü çok kızgınken söyledi.", "iyi": "Evet! En kızgın söz en büyük top oldu."}, {"soru": "“Git başımdan!” sözünü Duru <b>kime</b> söylemişti?", "dogru": 0, "kartlar": [{"ad": "Mino’ya"}, {"ad": "Ozan’a"}, {"ad": "Efe’ye"}], "ipucu": "11. sayfayı hatırla: Kızgın sözler.", "iyi": "Evet! Yardım etmek isteyen Mino’ya söylemişti."}], "kodlar": ["T.O.2.3.b", "KB2.10", "KB2.8"], "uygulama": "U8"}, {"id": "e2", "tip": "secim", "ad": "Nasıl hissetti?", "mino": "Duru’nun sözlerini düşün!", "sorular": [{"soru": "Duru kitabı <b>yavaşça</b> açtı. Sence nasıl hissediyordu?", "dogru": 0, "kartlar": [{"ad": "Pişman", "emo": "😔"}, {"ad": "Çok neşeli", "emo": "😄"}, {"ad": "Çok kızgın", "emo": "😠"}], "ipucu": "“Sana çok kızdım ama…” diyor. Hatasını anlamış.", "iyi": "Evet! Hatasını anlayınca pişman oldu."}], "kodlar": ["SDB1.1", "KB2.10"], "uygulama": "U11"}, {"id": "e3", "tip": "sira", "ad": "Sırala!", "soru": "Duru ile Mino arasında olanları sıraya koy.", "kartlar": ["Duru Mino’ya “Git başımdan!” dedi.", "Mino topu Duru’ya uzattı.", "Duru Mino’dan özür diledi."], "ilk": "Önce Duru Mino’ya ne dedi?", "bitti": "Sıra doğru! Kızgınlık bitti, özür geldi.", "kodlar": ["T.D.2.3.a", "T.Y.2.2.g", "KB2.3", "KB2.13"], "uygulama": "U13"}, {"id": "e4", "tip": "kelime", "ad": "Bence…", "onek": ["Bence", "Duru"], "soru": "Duru, Mino’dan özür diledi. Sen ne düşünüyorsun? Cümleyi tamamla.", "kartlar": ["haklı,", "çünkü", "Mino ona", "yardım etti.", "kızdı."], "cevap": ["haklı,", "çünkü", "Mino ona", "yardım etti."], "ipuclari": {"kızdı.": "Mino kızmış mıydı? Topu uzatıp yardım etmişti."}, "ipucu": "Önce düşünceni, sonra “çünkü” ile nedenini yaz.", "bitti": "Güzel düşünce! Yardım edene kızınca özür dileriz.", "kodlar": ["T.Y.2.2.f", "T.Y.2.3.c", "KB1", "KB2.13", "E1.5"], "uygulama": "U11", "kanit": "uretim"}]};
+  const CONFIG = {"durak": {"i": 33, "soru": "Duru turuncu kitabı açtı. Sence Mino’ya ne diyecek?", "secenekler": [["🙏", "Özür dileyecek"], ["😠", "Yine kızacak"], ["🤐", "Hiçbir şey demeyecek"]], "kodlar": ["T.D.2.2.ç", "KB2.12", "E3.2"]}, "giris_kodlar": ["T.O.2.2.c", "KB2.11", "KB2.12", "OB4", "E1.1"], "etkinlikler": [{"id": "e1", "tip": "secim", "ad": "Neden?", "mino": "Düşün ve hatırla!", "sorular": [{"soru": "Son top <b>neden</b> en büyük ve en buruşuk toptu?", "dogru": 0, "kartlar": [{"ad": "En kızgın sözdü"}, {"ad": "En eski toptu"}, {"ad": "Mino onu büyüttü"}], "ipucu": "Duru bu sözü çok kızgınken söyledi.", "iyi": "Evet! En kızgın söz en büyük top oldu."}, {"soru": "“Git başımdan!” sözünü Duru <b>kime</b> söylemişti?", "dogru": 0, "kartlar": [{"ad": "Mino’ya"}, {"ad": "Ozan’a"}, {"ad": "Efe’ye"}], "ipucu": "11. sayfayı hatırla: Kızgın Sözler.", "iyi": "Evet! Yardım etmek isteyen Mino’ya söylemişti."}], "kodlar": ["T.O.2.3.b", "KB2.10", "KB2.8"], "uygulama": "U8"}, {"id": "e2", "tip": "secim", "ad": "Nasıl hissetti?", "mino": "Duru’nun sözlerini düşün!", "sorular": [{"soru": "Duru kitabı <b>yavaşça</b> açtı. Sence nasıl hissediyordu?", "dogru": 0, "kartlar": [{"ad": "Pişman", "emo": "😔"}, {"ad": "Çok neşeli", "emo": "😄"}, {"ad": "Çok kızgın", "emo": "😠"}], "ipucu": "“Mino, sana kızıp kaba konuştum.” diyor. Hatasını anlamış.", "iyi": "Evet! Hatasını anlayınca pişman oldu."}], "kodlar": ["SDB1.1", "KB2.10"], "uygulama": "U11"}, {"id": "e3", "tip": "sira", "ad": "Sırala!", "soru": "Duru ile Mino arasında olanları sıraya koy.", "kartlar": ["Duru Mino’ya “Git başımdan!” dedi.", "Mino topu Duru’ya uzattı.", "Duru Mino’dan özür diledi."], "ilk": "Önce Duru Mino’ya ne dedi?", "bitti": "Sıra doğru! Kızgınlık bitti, özür geldi.", "kodlar": ["T.D.2.3.a", "T.Y.2.2.g", "KB2.3", "KB2.13"], "uygulama": "U13"}, {"id": "e4", "tip": "kelime", "ad": "Bence…", "onek": ["Bence", "Duru"], "soru": "Duru, Mino’dan özür diledi. Sen ne düşünüyorsun? Cümleyi tamamla.", "kartlar": ["haklı,", "çünkü", "Mino ona", "yardım etti.", "kızdı."], "cevap": ["haklı,", "çünkü", "Mino ona", "yardım etti."], "ipuclari": {"kızdı.": "Mino kızmış mıydı? Topu uzatıp yardım etmişti."}, "ipucu": "Önce düşünceni, sonra “çünkü” ile nedenini yaz.", "bitti": "Güzel düşünce! Yardım edene kızınca özür dileriz.", "kodlar": ["T.Y.2.2.f", "T.Y.2.3.c", "KB1", "KB2.13", "E1.5"], "uygulama": "U11", "kanit": "uretim"}]};
 
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -832,7 +832,7 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
   // ===== SESLİ OKUMA: Vids anlatıcısı + kelime takibi =====
   // OKUMA_ZAMAN: ekrandaki her kelimenin (başlık dahil, bölüm numarası hariç) sesteki başlangıç saniyesi.
   // ses/vids/zamanla.py doldurur.
-  const OKUMA_ZAMAN = /*ZAMAN*/[0.25,0.53,1.71,2.05,2.53,2.79,3.01,3.15,4.75,4.99,5.27,5.55,5.81,6.19,6.39,7.55,7.99,8.33,8.51,8.77,9.83,10.01,11.17,11.41,11.79,12.19,12.69,13.89,14.73,14.83,15.11,15.59,15.85,16.07,16.29,16.63,17.49,17.85]/*ZAMAN*/;
+  const OKUMA_ZAMAN = /*ZAMAN*/[0.25,0.49,2.05,2.33,2.77,3.07,3.49,3.73,3.95,4.17,4.31,5.37,5.79,6.03,6.55,6.83,7.19,7.47,7.69,8.97,9.45,9.81,10.23,10.55,10.79,10.93,11.85,12.01,13.51,13.71,14.07,14.41,14.81,15.29,16.47,17.15,17.23,17.51,17.73,18.65,18.93,19.07,19.25,19.51,19.85,20.89,21.23]/*ZAMAN*/;
   const DINLEME = { baslatma: 0, tamamlama: 0 };
   (function () {
     const metinler = [];
@@ -856,6 +856,7 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
       n.replaceWith(frag);
     });
     const ses = $('#okumaSes'), btn = $('#dinleBtn');
+    if (!ses || !btn || !OKUMA_ZAMAN) { if (btn) btn.remove(); return; }   // metne ait anlatım yok: Dinle yok
     if (OKUMA_ZAMAN && OKUMA_ZAMAN.length !== i + 1) console.warn('Okuma zamanı kelime sayısını tutmuyor', OKUMA_ZAMAN.length, i + 1);
     let su = -1, raf = 0;
     const isaretle = k => {

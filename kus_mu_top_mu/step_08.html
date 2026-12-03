@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Adım 8 · Lale’nin boyaları · Kuş mu, Top mu?</title>
+<title>Adım 8 · Lale’nin Boyaları · Kuş mu Top mu?</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800&display=swap');
 :root{
@@ -541,12 +541,12 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
 /*CTF*/.ctf-sifre{display:flex; flex-direction:column; align-items:center; gap:6px; margin-top:4px}.ctf-sifre p{margin:0; font:700 clamp(14px,2.1vh,17px) var(--okuma); color:var(--murekkep)}@media (max-height:700px){#sonucKutu .ozet{display:none} #sonucKutu img.mino-b{height:64px} #sonucKutu .sifre-kod{font-size:22px; padding:4px 16px}}</style>
 </head>
 <body>
-<article class="kabuk" aria-label="Adım 8: Lale’nin boyaları">
+<article class="kabuk" aria-label="Adım 8: Lale’nin Boyaları">
   <header class="ust">
     <div class="ust-sol">
       <img class="ikon" src="img/okumino_ikon.png" alt="" onerror="this.remove()">
       <span class="adim-rozet">Adım 8 / 18</span>
-      <span class="kitap-adi">Lale’nin boyaları<small>Kuş mu, Top mu?</small></span>
+      <span class="kitap-adi">Lale’nin Boyaları<small>Kuş mu Top mu?</small></span>
     </div>
     <div class="araclar">
       <span class="damla" id="damla" title="Topladığın damlalar">💧 <b id="damlaSay">0</b>&nbsp;/&nbsp;<span id="damlaMaks">20</span></span>
@@ -574,7 +574,7 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
           <img class="giris-bg" src="img/s08.webp" alt="Resim dersinde Lale’nin gözleri dolmuş, Duru elinde sarı boyayla omuz silkiyor">
           <div class="giris-kart">
             <span class="hazirlik-rozet">🎒 Hazırlık · Okumadan önce</span>
-            <h2>Başlık: Lale’nin boyaları</h2>
+            <h2>Başlık: Lale’nin Boyaları</h2>
             <p class="giris-bilgi"><img src="img/mino_selam.webp" alt=""><span>Resme ve başlığa bak. Bu bir soru değil, sadece bir <b>tahmin</b>. Puan yok.</span></p>
             <p class="giris-soru">Sence Lale’nin boyalarına ne olacak?</p>
             <div class="tahmin-buyuk" id="tahminSec">
@@ -594,15 +594,15 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
           <div class="oku-resim"><img src="img/s08.webp" alt="Resim dersinde Lale’nin gözleri dolmuş, Duru elinde sarı boyayla omuz silkiyor"></div>
           <div class="oku-sag">
             <div class="baslik-satir">
-              <h1 class="bolum-baslik" id="bolumBaslik"><span class="no">8.</span> Lale’nin boyaları</h1>
+              <h1 class="bolum-baslik" id="bolumBaslik"><span class="no">8.</span> Lale’nin Boyaları</h1>
               <button type="button" class="dinle-btn" id="dinleBtn" aria-pressed="false"><i>▶</i><span>Dinle</span></button>
             </div>
             <div class="satirlar" id="satirlar">
               <p>Resim dersinde Duru’nun sarı boyası bitti.</p>
-              <p>Lale’nin kutusundan sormadan bir boya aldı.</p>
-              <p>Lale şaşırdı: “Ama o benim boyam!”</p>
-              <p>Duru omuz silkti: “Sonra veririm, ne var bunda?”</p>
-              <p>Bu kez masanın altına iki top birden düştü.</p>
+              <p>Lale’ye sormadan onun kutusundan sarı bir boya aldı.</p>
+              <p>Lale şaşkınlıkla, “Ama o benim boyam!” dedi.</p>
+              <p>Duru omuz silkerek “Sonra veririm. Ne var bunda?” dedi.</p>
+              <p>Bu kez masanın altına iki buruşuk kâğıt top birden düştü.</p>
               <p>Lale’nin <span class="kelime" tabindex="0" data-kelime="gözleri doldu" data-anlam="Ağlayacak gibi oldu.">gözleri doldu</span>.</p>
             </div>
             <div class="sozluk" id="sozluk" hidden></div>
@@ -723,9 +723,9 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
 (() => {
   const ADIM = 8;
   let TAHMIN = null; // giriş ekranındaki tahmin (puanlanmaz)
-  const SATIRLAR = ["Resim dersinde Duru’nun sarı boyası bitti.", "Lale’nin kutusundan sormadan bir boya aldı.", "Lale şaşırdı: “Ama o benim boyam!”", "Duru omuz silkti: “Sonra veririm, ne var bunda?”", "Bu kez masanın altına iki top birden düştü.", "Lale’nin gözleri doldu."];
+  const SATIRLAR = ["Resim dersinde Duru’nun sarı boyası bitti.", "Lale’ye sormadan onun kutusundan sarı bir boya aldı.", "Lale şaşkınlıkla, “Ama o benim boyam!” dedi.", "Duru omuz silkerek “Sonra veririm. Ne var bunda?” dedi.", "Bu kez masanın altına iki buruşuk kâğıt top birden düştü.", "Lale’nin gözleri doldu."];
   const R = 'img/step08/';
-  const CONFIG = {"durak": {"i": 13, "soru": "Duru, Lale’nin boyasını sormadan aldı. Sence Lale ne diyecek?", "secenekler": [["😮", "“Ama o benim boyam!”"], ["😊", "“Al, kullan.”"], ["🤐", "Hiçbir şey demeyecek"]], "kodlar": ["T.D.2.2.ç", "KB2.12", "E3.2"]}, "giris_kodlar": ["T.O.2.2.c", "KB2.11", "KB2.12", "OB4", "E1.1"], "etkinlikler": [{"id": "e1", "tip": "secim", "ad": "Neden?", "mino": "Sayfanın başını hatırla!", "sorular": [{"soru": "Duru <b>neden</b> Lale’nin boyasını aldı?", "dogru": 0, "kartlar": [{"ad": "Sarı boyası bitmişti"}, {"ad": "Lale ona vermişti"}, {"ad": "Lale’nin resmini beğenmedi"}], "ipucu": "İlk cümleye bak: Duru’nun sarı boyası…", "iyi": "Evet! Boyası bitmişti. Ama önce sormalıydı."}], "kodlar": ["T.O.2.3.a", "KB2.10", "KB1"], "uygulama": "U10"}, {"id": "e2", "tip": "secim", "ad": "Ne demek?", "mino": "Duru ne dedi? Düşün!", "sorular": [{"soru": "“Duru <b>omuz silkti</b>.” Bu ne demek?", "dogru": 0, "kartlar": [{"ad": "Umursamadı, önemsemedi"}, {"ad": "Çok üzüldü"}, {"ad": "Lale’ye sarıldı"}], "ipucu": "Duru “Ne var bunda?” dedi. Önemsedi mi?", "iyi": "Evet! Omuz silkmek: umursamamak."}], "kodlar": ["T.Y.2.2.c", "KB1", "KB2.6"], "uygulama": "U7"}, {"id": "e3", "tip": "secim", "ad": "Sen olsan?", "mino": "Kendini düşün!", "sorular": [{"soru": "Senin boyan bitti. Arkadaşının boyasına ihtiyacın var. Ne yaparsın?", "dogru": 0, "kartlar": [{"ad": "“Boyanı kullanabilir miyim?” diye sorarım."}, {"ad": "Sormadan alırım."}, {"ad": "Boyasını saklarım."}], "ipucu": "Lale ne istedi? “Ama o benim boyam!”", "iyi": "Evet! Sormak kibarlıktır."}], "kodlar": ["T.O.2.2.a", "SDB1.1", "KB2.7", "KB2.20"], "uygulama": "U6"}, {"id": "e4", "tip": "kelime", "ad": "Cümle kur!", "soru": "Duru ne yaptı? Kartlarla bir cümle kur.", "kartlar": ["Duru", "sormadan", "bir", "boya", "aldı.", "sorarak", "verdi."], "cevap": ["Duru", "sormadan", "bir", "boya", "aldı."], "ipuclari": {"sorarak": "Duru Lale’ye sordu mu? Metne bak.", "verdi.": "Duru boyayı verdi mi, aldı mı?"}, "ipucu": "Cümle kimin adıyla başlar? Kim ne yaptı?", "bitti": "Evet! Sormadan aldı, iki top düştü.", "kodlar": ["T.Y.2.2.f", "T.Y.2.3.c", "KB1", "KB2.13"], "uygulama": "U11", "kanit": "uretim"}]};
+  const CONFIG = {"durak": {"i": 15, "soru": "Duru, Lale’nin boyasını sormadan aldı. Sence Lale ne diyecek?", "secenekler": [["😮", "“Ama o benim boyam!”"], ["😊", "“Al, kullan.”"], ["🤐", "Hiçbir şey demeyecek"]], "kodlar": ["T.D.2.2.ç", "KB2.12", "E3.2"]}, "giris_kodlar": ["T.O.2.2.c", "KB2.11", "KB2.12", "OB4", "E1.1"], "etkinlikler": [{"id": "e1", "tip": "secim", "ad": "Neden?", "mino": "Sayfanın başını hatırla!", "sorular": [{"soru": "Duru <b>neden</b> Lale’nin boyasını aldı?", "dogru": 0, "kartlar": [{"ad": "Sarı boyası bitmişti"}, {"ad": "Lale ona vermişti"}, {"ad": "Lale’nin resmini beğenmedi"}], "ipucu": "İlk cümleye bak: Duru’nun sarı boyası…", "iyi": "Evet! Boyası bitmişti. Ama önce sormalıydı."}], "kodlar": ["T.O.2.3.a", "KB2.10", "KB1"], "uygulama": "U10"}, {"id": "e2", "tip": "secim", "ad": "Ne demek?", "mino": "Duru ne dedi? Düşün!", "sorular": [{"soru": "Duru <b>omuz silkerek</b> konuştu. Omuz silkmek ne demek?", "dogru": 0, "kartlar": [{"ad": "Umursamadı, önemsemedi"}, {"ad": "Çok üzüldü"}, {"ad": "Lale’ye sarıldı"}], "ipucu": "Duru “Ne var bunda?” dedi. Önemsedi mi?", "iyi": "Evet! Omuz silkmek: umursamamak."}], "kodlar": ["T.Y.2.2.c", "KB1", "KB2.6"], "uygulama": "U7"}, {"id": "e3", "tip": "secim", "ad": "Sen olsan?", "mino": "Kendini düşün!", "sorular": [{"soru": "Senin boyan bitti. Arkadaşının boyasına ihtiyacın var. Ne yaparsın?", "dogru": 0, "kartlar": [{"ad": "“Boyanı kullanabilir miyim?” diye sorarım."}, {"ad": "Sormadan alırım."}, {"ad": "Boyasını saklarım."}], "ipucu": "Lale ne istedi? “Ama o benim boyam!”", "iyi": "Evet! Sormak kibarlıktır."}], "kodlar": ["T.O.2.2.a", "SDB1.1", "KB2.7", "KB2.20"], "uygulama": "U6"}, {"id": "e4", "tip": "kelime", "ad": "Cümle kur!", "soru": "Duru ne yaptı? Kartlarla bir cümle kur.", "kartlar": ["Duru", "sormadan", "bir", "boya", "aldı.", "sorarak", "verdi."], "cevap": ["Duru", "sormadan", "bir", "boya", "aldı."], "ipuclari": {"sorarak": "Duru Lale’ye sordu mu? Metne bak.", "verdi.": "Duru boyayı verdi mi, aldı mı?"}, "ipucu": "Cümle kimin adıyla başlar? Kim ne yaptı?", "bitti": "Evet! Sormadan aldı, iki top düştü.", "kodlar": ["T.Y.2.2.f", "T.Y.2.3.c", "KB1", "KB2.13"], "uygulama": "U11", "kanit": "uretim"}]};
 
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -828,7 +828,7 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
   // ===== SESLİ OKUMA: Vids anlatıcısı + kelime takibi =====
   // OKUMA_ZAMAN: ekrandaki her kelimenin (başlık dahil, bölüm numarası hariç) sesteki başlangıç saniyesi.
   // ses/vids/zamanla.py doldurur.
-  const OKUMA_ZAMAN = /*ZAMAN*/[0.0,0.68,1.98,2.44,3.4,3.92,4.26,4.56,5.98,6.38,7.08,7.64,7.94,8.14,9.38,9.66,10.94,11.06,11.26,11.52,12.56,12.84,13.14,14.18,14.48,14.86,15.06,15.26,16.14,16.34,16.56,16.98,17.48,17.78,17.94,18.44,19.6,20.06,20.54]/*ZAMAN*/;
+  const OKUMA_ZAMAN = /*ZAMAN*/[0.25,0.55,2.17,2.49,2.93,3.35,3.67,3.97,4.97,5.37,5.87,6.15,6.81,7.09,7.23,7.41,8.47,8.75,9.85,10.21,10.41,10.63,11.49,12.55,12.77,13.09,13.93,14.39,14.75,14.93,15.17,15.97,16.91,17.07,17.25,17.63,18.01,18.25,18.67,19.01,19.15,19.63,20.81,21.25,21.75]/*ZAMAN*/;
   const DINLEME = { baslatma: 0, tamamlama: 0 };
   (function () {
     const metinler = [];
@@ -852,6 +852,7 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
       n.replaceWith(frag);
     });
     const ses = $('#okumaSes'), btn = $('#dinleBtn');
+    if (!ses || !btn || !OKUMA_ZAMAN) { if (btn) btn.remove(); return; }   // metne ait anlatım yok: Dinle yok
     if (OKUMA_ZAMAN && OKUMA_ZAMAN.length !== i + 1) console.warn('Okuma zamanı kelime sayısını tutmuyor', OKUMA_ZAMAN.length, i + 1);
     let su = -1, raf = 0;
     const isaretle = k => {

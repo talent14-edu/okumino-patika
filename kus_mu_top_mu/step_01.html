@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Adım 1: Turuncu kitap · Kuş mu, Top mu? · Okumino</title>
+<title>Adım 1: Turuncu Kitap · Kuş mu Top mu? · Okumino</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800&display=swap');
 :root{
@@ -397,12 +397,12 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
 /*CTF*/.ctf-sifre{display:flex; flex-direction:column; align-items:center; gap:6px; margin-top:4px}.ctf-sifre p{margin:0; font:700 clamp(14px,2.1vh,17px) var(--okuma); color:var(--murekkep)}@media (max-height:700px){#sonucKutu .ozet{display:none} #sonucKutu img.mino-b{height:64px} #sonucKutu .sifre-kod{font-size:22px; padding:4px 16px}}</style>
 </head>
 <body>
-<article class="kabuk" aria-label="Adım 1: Turuncu kitap">
+<article class="kabuk" aria-label="Adım 1: Turuncu Kitap">
   <header class="ust">
     <div class="ust-sol">
       <img class="ikon" src="img/okumino_ikon.png" alt="" onerror="this.remove()">
       <span class="adim-rozet">Adım 1 / 18</span>
-      <span class="kitap-adi">Turuncu kitap<small>Kuş mu, Top mu?</small></span>
+      <span class="kitap-adi">Turuncu Kitap<small>Kuş mu Top mu?</small></span>
     </div>
     <div class="araclar">
       <span class="damla" id="damla" title="Topladığın damlalar">💧 <b id="damlaSay">0</b>&nbsp;/&nbsp;<span id="damlaMaks">20</span></span>
@@ -450,16 +450,16 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
           <div class="oku-resim"><img src="img/s01.webp" alt="Duru kütüphanede turuncu kitabı buluyor"></div>
           <div class="oku-sag">
             <div class="baslik-satir">
-              <h1 class="bolum-baslik" id="bolumBaslik"><span class="no">1.</span> Turuncu kitap</h1>
+              <h1 class="bolum-baslik" id="bolumBaslik"><span class="no">1.</span> Turuncu Kitap</h1>
               <button type="button" class="dinle-btn" id="dinleBtn" aria-pressed="false"><i>▶</i><span>Dinle</span></button>
             </div>
             <div class="satirlar" id="satirlar">
               <p>Perşembe, Duru’nun en sevdiği gündü.</p>
-              <p>Çünkü perşembe günleri sınıfça <span class="kelime" tabindex="0" data-kelime="kütüphane" data-anlam="Kitapların okunduğu ve ödünç alındığı yer.">kütüphane</span>ye giderlerdi.</p>
-              <p>Duru rafların arasında dolaşırken bir şey gördü.</p>
-              <p>En alt rafta küçük, turuncu bir kitap duruyordu.</p>
-              <p>Kapağında gözlüklü bir tilki ve bir soru vardı: “Kuş mu, top mu?”</p>
-              <p>Duru kitabı kütüphaneci Selin Hanım’dan hemen <span class="kelime" tabindex="0" data-kelime="ödünç" data-anlam="Geri vermek üzere bir süreliğine almak.">ödünç</span> aldı.</p>
+              <p>Çünkü o gün sınıfça <span class="kelime" tabindex="0" data-kelime="kütüphane" data-anlam="Kitapların okunduğu ve ödünç alındığı yer.">kütüphane</span>ye giderlerdi.</p>
+              <p>Duru rafların arasında dolaşırken gözüne ilginç bir kitap ilişti.</p>
+              <p>Kitap en alt rafta duruyordu. Küçük ve turuncuydu.</p>
+              <p>Kapağında gözlüklü bir tilki resmi ve ilginç bir soru vardı: “Kuş mu top mu?”</p>
+              <p>Duru kitabı hemen kütüphaneci Selin Hanım’dan <span class="kelime" tabindex="0" data-kelime="ödünç" data-anlam="Geri vermek üzere bir süreliğine almak.">ödünç</span> aldı.</p>
             </div>
             <div class="sozluk" id="sozluk" hidden></div>
             <audio id="okumaSes" src="ses/s01.mp3" preload="auto"></audio>
@@ -568,11 +568,11 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
   let TAHMIN = null; // giriş ekranındaki tahmin (puanlanmaz, sonuca bilgi olarak eklenir)
   const SATIRLAR = [
     'Perşembe, Duru’nun en sevdiği gündü.',
-    'Çünkü perşembe günleri sınıfça kütüphaneye giderlerdi.',
-    'Duru rafların arasında dolaşırken bir şey gördü.',
-    'En alt rafta küçük, turuncu bir kitap duruyordu.',
-    'Kapağında gözlüklü bir tilki ve bir soru vardı: “Kuş mu, top mu?”',
-    'Duru kitabı kütüphaneci Selin Hanım’dan hemen ödünç aldı.'
+    'Çünkü o gün sınıfça kütüphaneye giderlerdi.',
+    'Duru rafların arasında dolaşırken gözüne ilginç bir kitap ilişti.',
+    'Kitap en alt rafta duruyordu. Küçük ve turuncuydu.',
+    'Kapağında gözlüklü bir tilki resmi ve ilginç bir soru vardı: “Kuş mu top mu?”',
+    'Duru kitabı hemen kütüphaneci Selin Hanım’dan ödünç aldı.'
   ];
   const R = 'img/step01/';
 
@@ -708,7 +708,7 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
   // ===== SESLİ OKUMA: Vids anlatıcısı + kelime takibi =====
   // OKUMA_ZAMAN: ekrandaki her kelimenin (başlık dahil, bölüm numarası hariç) sesteki başlangıç saniyesi.
   // ses/vids/zamanla.py doldurur.
-  const OKUMA_ZAMAN = /*ZAMAN*/[0.0,0.58,1.7,2.22,2.62,2.98,3.46,4.16,4.36,4.94,5.32,5.72,6.36,7.7,7.86,8.34,8.78,9.4,9.64,9.78,10.78,11.04,11.2,11.62,12.26,12.54,12.76,13.0,14.18,14.62,15.18,15.34,15.54,15.68,15.9,16.08,16.96,17.26,17.66,17.84,18.66,18.94,19.32,19.84,20.18,20.6,20.84,21.26]/*ZAMAN*/;
+  const OKUMA_ZAMAN = /*ZAMAN*/[0.0,0.54,1.98,2.56,3.02,3.34,3.86,4.76,5.0,5.28,5.62,6.08,6.72,8.16,8.38,8.84,9.3,10.1,10.56,11.12,11.32,11.56,12.74,13.18,13.5,13.66,14.04,14.98,15.44,15.64,16.96,17.42,17.94,18.16,18.38,18.74,18.98,19.44,19.64,19.82,20.66,20.98,21.4,21.6,22.6,22.88,23.28,23.54,24.16,24.46,24.8,25.18]/*ZAMAN*/;
   const DINLEME = { baslatma: 0, tamamlama: 0 };
   (function () {
     const metinler = [];
@@ -732,6 +732,7 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
       n.replaceWith(frag);
     });
     const ses = $('#okumaSes'), btn = $('#dinleBtn');
+    if (!ses || !btn || !OKUMA_ZAMAN) { if (btn) btn.remove(); return; }   // metne ait anlatım yok: Dinle yok
     if (OKUMA_ZAMAN && OKUMA_ZAMAN.length !== i + 1) console.warn('Okuma zamanı kelime sayısını tutmuyor', OKUMA_ZAMAN.length, i + 1);
     let su = -1, raf = 0;
     const isaretle = k => {

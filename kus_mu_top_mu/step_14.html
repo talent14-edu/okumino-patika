@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Adım 14 · Ertesi gün · Kuş mu, Top mu?</title>
+<title>Adım 14 · Ertesi Gün · Kuş mu Top mu?</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800&display=swap');
 :root{
@@ -541,12 +541,12 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
 /*CTF*/.ctf-sifre{display:flex; flex-direction:column; align-items:center; gap:6px; margin-top:4px}.ctf-sifre p{margin:0; font:700 clamp(14px,2.1vh,17px) var(--okuma); color:var(--murekkep)}@media (max-height:700px){#sonucKutu .ozet{display:none} #sonucKutu img.mino-b{height:64px} #sonucKutu .sifre-kod{font-size:22px; padding:4px 16px}}</style>
 </head>
 <body>
-<article class="kabuk" aria-label="Adım 14: Ertesi gün">
+<article class="kabuk" aria-label="Adım 14: Ertesi Gün">
   <header class="ust">
     <div class="ust-sol">
       <img class="ikon" src="img/okumino_ikon.png" alt="" onerror="this.remove()">
       <span class="adim-rozet">Adım 14 / 18</span>
-      <span class="kitap-adi">Ertesi gün<small>Kuş mu, Top mu?</small></span>
+      <span class="kitap-adi">Ertesi Gün<small>Kuş mu Top mu?</small></span>
     </div>
     <div class="araclar">
       <span class="damla" id="damla" title="Topladığın damlalar">💧 <b id="damlaSay">0</b>&nbsp;/&nbsp;<span id="damlaMaks">20</span></span>
@@ -574,7 +574,7 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
           <img class="giris-bg" src="img/s14.webp" alt="Okul kapısında Duru Mert’ten özür diliyor, aralarında bir top kuşa dönüşüyor">
           <div class="giris-kart">
             <span class="hazirlik-rozet">🎒 Hazırlık · Okumadan önce</span>
-            <h2>Başlık: Ertesi gün</h2>
+            <h2>Başlık: Ertesi Gün</h2>
             <p class="giris-bilgi"><img src="img/mino_selam.webp" alt=""><span>Resme ve başlığa bak. Bu bir soru değil, sadece bir <b>tahmin</b>. Puan yok.</span></p>
             <p class="giris-soru">Sence Duru topları ne yapacak?</p>
             <div class="tahmin-buyuk" id="tahminSec">
@@ -594,17 +594,17 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
           <div class="oku-resim"><img src="img/s14.webp" alt="Okul kapısında Duru Mert’ten özür diliyor, aralarında bir top kuşa dönüşüyor"></div>
           <div class="oku-sag">
             <div class="baslik-satir">
-              <h1 class="bolum-baslik" id="bolumBaslik"><span class="no">14.</span> Ertesi gün</h1>
+              <h1 class="bolum-baslik" id="bolumBaslik"><span class="no">14.</span> Ertesi Gün</h1>
               <button type="button" class="dinle-btn" id="dinleBtn" aria-pressed="false"><i>▶</i><span>Dinle</span></button>
             </div>
             <div class="satirlar" id="satirlar">
-              <p>Ertesi sabah Duru çantasına bütün topları doldurdu.</p>
-              <p>Okul kapısında önce Mert’in yanına gitti.</p>
+              <p><span class="kelime" tabindex="0" data-kelime="Ertesi" data-anlam="Bir sonraki.">Ertesi</span> sabah Duru çantasına odasındaki bütün topları doldurdu.</p>
+              <p>Okulun girişinde Mert’in yanına gitti.</p>
               <p>“Dün seni ittim, özür dilerim.</p>
               <p>Önce sen geç.”</p>
-              <p>Bir top açılıp kuş oldu.</p>
-              <p>Sınıfta Efe’ye döndü: “Sözünü kestim, kusura bakma.”</p>
-              <p>Efe gülümsedi ve bir kuş daha <span class="kelime" tabindex="0" data-kelime="havalandı" data-anlam="Uçmaya başladı.">havalandı</span>.</p>
+              <p>Çantasındaki buruşuk toplardan biri açılıp renkli bir kuşa dönüştü.</p>
+              <p>Sınıfa girdiğinde Efe’nin yanına gitti: “Sözünü kestim, kusura bakma.”</p>
+              <p>Efe gülümseyince Duru’nun çantasındaki bir top daha açılıp kuşa dönüştü.</p>
             </div>
             <div class="sozluk" id="sozluk" hidden></div>
             <audio id="okumaSes" src="ses/s14.mp3" preload="auto"></audio>
@@ -728,9 +728,9 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
 (() => {
   const ADIM = 14;
   let TAHMIN = null; // giriş ekranındaki tahmin (puanlanmaz)
-  const SATIRLAR = ["Ertesi sabah Duru çantasına bütün topları doldurdu.", "Okul kapısında önce Mert’in yanına gitti.", "“Dün seni ittim, özür dilerim.", "Önce sen geç.”", "Bir top açılıp kuş oldu.", "Sınıfta Efe’ye döndü: “Sözünü kestim, kusura bakma.”", "Efe gülümsedi ve bir kuş daha havalandı."];
+  const SATIRLAR = ["Ertesi sabah Duru çantasına odasındaki bütün topları doldurdu.", "Okulun girişinde Mert’in yanına gitti.", "“Dün seni ittim, özür dilerim.", "Önce sen geç.”", "Çantasındaki buruşuk toplardan biri açılıp renkli bir kuşa dönüştü.", "Sınıfa girdiğinde Efe’nin yanına gitti: “Sözünü kestim, kusura bakma.”", "Efe gülümseyince Duru’nun çantasındaki bir top daha açılıp kuşa dönüştü."];
   const R = 'img/step14/';
-  const CONFIG = {"durak": {"i": 22, "soru": "Duru, Mert’ten özür diledi. Sence topa ne olacak?", "secenekler": [["🐦", "Kuş olacak"], ["⚪", "Top kalacak"], ["💨", "Kaybolacak"]], "kodlar": ["T.D.2.2.ç", "KB2.12", "E3.2"]}, "giris_kodlar": ["T.O.2.2.c", "KB2.11", "KB2.12", "OB4", "E1.1"], "etkinlikler": [{"id": "e1", "tip": "sira", "ad": "Sırala!", "soru": "Olayları oluş sırasına koy. Önce olanı ilk kutuya.", "kartlar": ["Duru topları çantasına doldurdu.", "Duru Mert’ten özür diledi.", "Duru Efe’ye “Kusura bakma.” dedi."], "ilk": "Önce Duru evde ne yaptı?", "bitti": "Sıra doğru! Her özür bir kuş oldu.", "kodlar": ["T.D.2.3.a", "T.Y.2.2.g", "KB2.3"], "uygulama": "U13"}, {"id": "e2", "tip": "secim", "ad": "Hatırla!", "mino": "Önceki sayfaları hatırla!", "sorular": [{"soru": "Dün Duru, Mert’e ne yapmıştı?", "dogru": 0, "kartlar": [{"ad": "Onu itmişti"}, {"ad": "Ona sarılmıştı"}, {"ad": "Ona boya vermişti"}], "ipucu": "6. sayfayı hatırla: okul kapısı.", "iyi": "Evet! Duru Mert’i itmişti."}, {"soru": "Dün Duru, Efe’ye ne yapmıştı?", "dogru": 0, "kartlar": [{"ad": "Sözünü kesmişti"}, {"ad": "Onu itmişti"}, {"ad": "Boyasını almıştı"}], "ipucu": "7. sayfayı hatırla: bilmece.", "iyi": "Evet! Efe’nin sözünü kesmişti."}], "kodlar": ["KB2.8", "T.O.2.3.b", "KB2.10"], "uygulama": "U8"}, {"id": "e3", "tip": "secim", "ad": "Ne demek?", "mino": "Duru ne demek istedi?", "sorular": [{"soru": "“<b>Kusura bakma.</b>” ne demek?", "dogru": 0, "kartlar": [{"ad": "Özür dilerim."}, {"ad": "Teşekkür ederim."}, {"ad": "Günaydın."}], "ipucu": "Duru Efe’nin sözünü kesmişti. Ne demek istedi?", "iyi": "Evet! Kusura bakma da bir özürdür."}], "kodlar": ["T.Y.2.2.c", "KB1", "KB2.6"], "uygulama": "U7"}, {"id": "e4", "tip": "kelime", "ad": "Bence…", "onek": ["Bence", "Duru"], "soru": "Duru topları sahiplerine götürdü. Sen ne düşünüyorsun? Cümleyi tamamla.", "kartlar": ["cesur davrandı,", "çünkü", "hatasını düzeltti.", "korktu,", "kimseyi dinlemedi."], "cevap": ["cesur davrandı,", "çünkü", "hatasını düzeltti."], "ipuclari": {"korktu,": "Duru kaçtı mı? Tek tek gidip özür diledi.", "kimseyi dinlemedi.": "Bu sayfada Duru ne yaptı? Özür diledi."}, "ipucu": "Önce düşünceni, sonra “çünkü” ile nedenini yaz.", "bitti": "Güzel düşünce! Hatayı düzeltmek cesaret ister.", "kodlar": ["T.Y.2.2.f", "T.Y.2.3.c", "KB1", "KB2.13", "E1.5"], "uygulama": "U11", "kanit": "uretim"}]};
+  const CONFIG = {"durak": {"i": 22, "soru": "Duru, Mert’ten özür diledi. Sence topa ne olacak?", "secenekler": [["🐦", "Kuş olacak"], ["⚪", "Top kalacak"], ["💨", "Kaybolacak"]], "kodlar": ["T.D.2.2.ç", "KB2.12", "E3.2"]}, "giris_kodlar": ["T.O.2.2.c", "KB2.11", "KB2.12", "OB4", "E1.1"], "etkinlikler": [{"id": "e1", "tip": "sira", "ad": "Sırala!", "soru": "Olayları oluş sırasına koy. Önce olanı ilk kutuya.", "kartlar": ["Duru topları çantasına doldurdu.", "Duru Mert’ten özür diledi.", "Duru Efe’ye “Sözünü kestim, kusura bakma.” dedi."], "ilk": "Önce Duru evde ne yaptı?", "bitti": "Sıra doğru! Her özür bir kuş oldu.", "kodlar": ["T.D.2.3.a", "T.Y.2.2.g", "KB2.3"], "uygulama": "U13"}, {"id": "e2", "tip": "secim", "ad": "Hatırla!", "mino": "Önceki sayfaları hatırla!", "sorular": [{"soru": "Dün Duru, Mert’e ne yapmıştı?", "dogru": 0, "kartlar": [{"ad": "Onu itmişti"}, {"ad": "Ona sarılmıştı"}, {"ad": "Ona boya vermişti"}], "ipucu": "6. sayfayı hatırla: okulun girişi.", "iyi": "Evet! Duru Mert’i itmişti."}, {"soru": "Dün Duru, Efe’ye ne yapmıştı?", "dogru": 0, "kartlar": [{"ad": "Sözünü kesmişti"}, {"ad": "Onu itmişti"}, {"ad": "Boyasını almıştı"}], "ipucu": "7. sayfayı hatırla: bilmece.", "iyi": "Evet! Efe’nin sözünü kesmişti."}], "kodlar": ["KB2.8", "T.O.2.3.b", "KB2.10"], "uygulama": "U8"}, {"id": "e3", "tip": "secim", "ad": "Ne demek?", "mino": "Duru ne demek istedi?", "sorular": [{"soru": "“<b>Kusura bakma.</b>” ne demek?", "dogru": 0, "kartlar": [{"ad": "Özür dilerim."}, {"ad": "Teşekkür ederim."}, {"ad": "Günaydın."}], "ipucu": "Duru Efe’nin sözünü kesmişti. Ne demek istedi?", "iyi": "Evet! Kusura bakma da bir özürdür."}], "kodlar": ["T.Y.2.2.c", "KB1", "KB2.6"], "uygulama": "U7"}, {"id": "e4", "tip": "kelime", "ad": "Bence…", "onek": ["Bence", "Duru"], "soru": "Duru topları sahiplerine götürdü. Sen ne düşünüyorsun? Cümleyi tamamla.", "kartlar": ["cesur davrandı,", "çünkü", "hatasını düzeltti.", "korktu,", "kimseyi dinlemedi."], "cevap": ["cesur davrandı,", "çünkü", "hatasını düzeltti."], "ipuclari": {"korktu,": "Duru kaçtı mı? Tek tek gidip özür diledi.", "kimseyi dinlemedi.": "Bu sayfada Duru ne yaptı? Özür diledi."}, "ipucu": "Önce düşünceni, sonra “çünkü” ile nedenini yaz.", "bitti": "Güzel düşünce! Hatayı düzeltmek cesaret ister.", "kodlar": ["T.Y.2.2.f", "T.Y.2.3.c", "KB1", "KB2.13", "E1.5"], "uygulama": "U11", "kanit": "uretim"}]};
 
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -833,7 +833,7 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
   // ===== SESLİ OKUMA: Vids anlatıcısı + kelime takibi =====
   // OKUMA_ZAMAN: ekrandaki her kelimenin (başlık dahil, bölüm numarası hariç) sesteki başlangıç saniyesi.
   // ses/vids/zamanla.py doldurur.
-  const OKUMA_ZAMAN = /*ZAMAN*/[0.25,1.07,1.59,1.99,2.49,2.77,3.35,3.65,4.05,4.69,5.61,6.13,6.45,6.91,7.17,8.37,8.55,8.79,9.55,9.83,10.61,10.93,11.19,12.31,12.53,12.65,13.09,13.33,14.55,14.87,15.27,16.45,16.85,17.51,17.81,18.89,19.15,20.25,20.37,20.55,20.71,20.95]/*ZAMAN*/;
+  const OKUMA_ZAMAN = /*ZAMAN*/[0.25,0.95,1.39,1.81,2.19,2.39,2.93,3.47,3.81,4.19,5.27,5.67,6.09,6.51,6.81,7.91,8.11,8.33,8.79,9.03,9.65,9.95,10.15,11.05,11.71,12.09,12.61,12.83,13.19,13.53,13.67,13.91,15.07,15.37,15.81,16.19,16.51,16.79,17.53,17.91,18.21,19.37,19.61,20.69,20.89,21.51,21.81,21.97,22.13,22.51,22.83]/*ZAMAN*/;
   const DINLEME = { baslatma: 0, tamamlama: 0 };
   (function () {
     const metinler = [];
@@ -857,6 +857,7 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
       n.replaceWith(frag);
     });
     const ses = $('#okumaSes'), btn = $('#dinleBtn');
+    if (!ses || !btn || !OKUMA_ZAMAN) { if (btn) btn.remove(); return; }   // metne ait anlatım yok: Dinle yok
     if (OKUMA_ZAMAN && OKUMA_ZAMAN.length !== i + 1) console.warn('Okuma zamanı kelime sayısını tutmuyor', OKUMA_ZAMAN.length, i + 1);
     let su = -1, raf = 0;
     const isaretle = k => {

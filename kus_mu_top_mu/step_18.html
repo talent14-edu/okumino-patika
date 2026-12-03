@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Adım 18 · Kuş mu, top mu? · Kuş mu, Top mu?</title>
+<title>Adım 18 · Kuş mu Top mu? · Kuş mu Top mu?</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800&display=swap');
 :root{
@@ -541,12 +541,12 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
 /*CTF*/.ctf-sifre{display:flex; flex-direction:column; align-items:center; gap:6px; margin-top:4px}.ctf-sifre p{margin:0; font:700 clamp(14px,2.1vh,17px) var(--okuma); color:var(--murekkep)}@media (max-height:700px){#sonucKutu .ozet{display:none} #sonucKutu img.mino-b{height:64px} #sonucKutu .sifre-kod{font-size:22px; padding:4px 16px}}</style>
 </head>
 <body>
-<article class="kabuk" aria-label="Adım 18: Kuş mu, top mu?">
+<article class="kabuk" aria-label="Adım 18: Kuş mu Top mu?">
   <header class="ust">
     <div class="ust-sol">
       <img class="ikon" src="img/okumino_ikon.png" alt="" onerror="this.remove()">
       <span class="adim-rozet">Adım 18 / 18</span>
-      <span class="kitap-adi">Kuş mu, top mu?<small>Kuş mu, Top mu?</small></span>
+      <span class="kitap-adi">Kuş mu Top mu?<small>Kuş mu Top mu?</small></span>
     </div>
     <div class="araclar">
       <span class="damla" id="damla" title="Topladığın damlalar">💧 <b id="damlaSay">0</b>&nbsp;/&nbsp;<span id="damlaMaks">20</span></span>
@@ -574,7 +574,7 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
           <img class="giris-bg" src="img/s18.webp" alt="Duru kütüphanede Selin Hanım’a kitabı geri veriyor, sayfalar rengârenk kuşlarla dolu">
           <div class="giris-kart">
             <span class="hazirlik-rozet">🎒 Hazırlık · Okumadan önce</span>
-            <h2>Başlık: Kuş mu, top mu?</h2>
+            <h2>Başlık: Kuş mu Top mu?</h2>
             <p class="giris-bilgi"><img src="img/mino_selam.webp" alt=""><span>Resme ve başlığa bak. Bu bir soru değil, sadece bir <b>tahmin</b>. Puan yok.</span></p>
             <p class="giris-soru">Sence Duru kitabı ne yapacak?</p>
             <div class="tahmin-buyuk" id="tahminSec">
@@ -594,14 +594,14 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
           <div class="oku-resim"><img src="img/s18.webp" alt="Duru kütüphanede Selin Hanım’a kitabı geri veriyor, sayfalar rengârenk kuşlarla dolu"></div>
           <div class="oku-sag">
             <div class="baslik-satir">
-              <h1 class="bolum-baslik" id="bolumBaslik"><span class="no">18.</span> Kuş mu, top mu?</h1>
+              <h1 class="bolum-baslik" id="bolumBaslik"><span class="no">18.</span> Kuş mu Top mu?</h1>
               <button type="button" class="dinle-btn" id="dinleBtn" aria-pressed="false"><i>▶</i><span>Dinle</span></button>
             </div>
             <div class="satirlar" id="satirlar">
               <p>Perşembe günü Duru kitabı kütüphaneye geri götürdü.</p>
               <p>Kitabın sayfaları artık <span class="kelime" tabindex="0" data-kelime="rengârenk" data-anlam="Birçok renkli.">rengârenk</span> kuşlarla doluydu.</p>
-              <p>Selin Hanım “Teşekkür ederim Duru.” dedi.</p>
-              <p>Duru içinden sordu: “Kuş mu, top mu?”</p>
+              <p>Selin Hanım “Teşekkür ederim, Duru.” dedi.</p>
+              <p>Duru kendi kendine, “Kuş mu top mu?” diye sordu.</p>
               <p>Sonra gülümseyerek “Ben teşekkür ederim.” dedi.</p>
               <p>Turuncu kitap en alt rafta yeni <span class="kelime" tabindex="0" data-kelime="okurunu" data-anlam="Onu okuyacak kişiyi.">okurunu</span> beklemeye başladı.</p>
               <p>Belki şimdi senin okulunun kütüphanesindedir.</p>
@@ -627,11 +627,11 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
         </div>
       </section>
 
-      <!-- ETKİNLİK 2: Kuş mu, top mu? (ikili) -->
+      <!-- ETKİNLİK 2: Kuş mu top mu? (ikili) -->
       <section class="panel" id="p-e2" hidden>
         <div class="etk">
           <div class="etk-ust">
-            <h2><span>2</span>Kuş mu, top mu?</h2>
+            <h2><span>2</span>Kuş mu top mu?</h2>
             <div class="etk-sag"><button type="button" class="kucuk-btn metne-bak">📖 Metne bak</button></div>
           </div>
           <div class="cekmece" hidden></div>
@@ -737,9 +737,9 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
 (() => {
   const ADIM = 18;
   let TAHMIN = null; // giriş ekranındaki tahmin (puanlanmaz)
-  const SATIRLAR = ["Perşembe günü Duru kitabı kütüphaneye geri götürdü.", "Kitabın sayfaları artık rengârenk kuşlarla doluydu.", "Selin Hanım “Teşekkür ederim Duru.” dedi.", "Duru içinden sordu: “Kuş mu, top mu?”", "Sonra gülümseyerek “Ben teşekkür ederim.” dedi.", "Turuncu kitap en alt rafta yeni okurunu beklemeye başladı.", "Belki şimdi senin okulunun kütüphanesindedir."];
+  const SATIRLAR = ["Perşembe günü Duru kitabı kütüphaneye geri götürdü.", "Kitabın sayfaları artık rengârenk kuşlarla doluydu.", "Selin Hanım “Teşekkür ederim, Duru.” dedi.", "Duru kendi kendine, “Kuş mu top mu?” diye sordu.", "Sonra gülümseyerek “Ben teşekkür ederim.” dedi.", "Turuncu kitap en alt rafta yeni okurunu beklemeye başladı.", "Belki şimdi senin okulunun kütüphanesindedir."];
   const R = 'img/step18/';
-  const CONFIG = {"durak": {"i": 29, "soru": "Duru içinden “Kuş mu, top mu?” diye sordu. Sence ne diyecek?", "secenekler": [["💛", "“Ben teşekkür ederim.”"], ["🤐", "Hiçbir şey demeyecek"], ["😠", "“Çekil önümden!”"]], "kodlar": ["T.D.2.2.ç", "KB2.12", "E3.2"]}, "giris_kodlar": ["T.O.2.2.c", "KB2.11", "KB2.12", "OB4", "E1.1"], "etkinlikler": [{"id": "e1", "tip": "secim", "ad": "Neden?", "mino": "Bütün kitabı düşün!", "sorular": [{"soru": "Kitabın sayfaları <b>neden</b> rengârenk kuşlarla doluydu?", "dogru": 0, "kartlar": [{"ad": "Duru kibar sözler söyledi"}, {"ad": "Duru sayfaları boyadı"}, {"ad": "Mino kuş çizdi"}], "ipucu": "Kitapta kuşlar nereden çıkıyordu?", "iyi": "Evet! Her kibar söz bir kuş oldu."}], "kodlar": ["T.O.2.3.b", "KB2.10", "KB2.11"], "uygulama": "U8"}, {"id": "e2", "tip": "ikili", "ad": "Kuş mu, top mu?", "soru": "Kitapta bu sözler kuş mu oldu, top mu?", "etiketler": [["🐦", "Kuş"], ["⚪", "Top"]], "satirlar": [{"t": "“Dokunma, o benim!”", "c": 1, "not_": "Son simit: Ozan’a bağırdı."}, {"t": "“Günaydın anneciğim!”", "c": 0, "not_": "İlk kuş pembeydi."}, {"t": "“Sus, ben biliyorum!”", "c": 1, "not_": "Efe’nin sözü kesildi."}, {"t": "“Ben teşekkür ederim.”", "c": 0, "not_": "Son sayfadaki teşekkür."}], "ipucu": "Bu söz birini sevindirdi mi, üzdü mü?", "bitti": "Hepsini bildin! Bütün kitabı hatırladın.", "kodlar": ["T.O.2.3.a", "KB1", "KB2.8"], "uygulama": "U10"}, {"id": "e3", "tip": "tasarla", "ad": "Son görev", "soru": "Son görev: Bugün kime bir söz kuşu göndereceksin?", "mino": "Kime, hangi sözü? Kuşunu hazırla!", "gruplar": [{"ad": "Kime", "tip": "yazi", "secenekler": [["", "Aileme:"], ["", "Öğretmenime:"], ["", "Arkadaşıma:"], ["", "Kardeşime:"]]}, {"ad": "Sözü", "tip": "yazi", "secenekler": [["", "Teşekkür ederim."], ["", "Özür dilerim."], ["", "Günaydın!"], ["", "Seni seviyorum."]]}, {"ad": "Rengi", "tip": "renk", "secenekler": [["#f5c518", "Altın"], ["#ff8fb1", "Pembe"], ["#7cc4ff", "Gök mavisi"], ["#7ed6a0", "Yeşil"]]}], "gonder": "Söz kuşumu gönder ✓", "bitti": "Harika! Şimdi bu sözü bugün gerçekten söyle.", "kodlar": ["T.K.2.2.h", "T.Y.2.2.f", "SDB2.1", "KB2.20", "D14"], "uygulama": "U15", "kanit": "uretim"}, {"id": "e4", "tip": "kelime", "ad": "Bence…", "onek": ["Bence", "bu", "kitap"], "soru": "Kitabı bitirdin! Sen ne düşünüyorsun? Cümleyi tamamla.", "kartlar": ["bize", "sözlerin", "gücünü", "anlattı.", "futbolu", "uykuyu"], "cevap": ["bize", "sözlerin", "gücünü", "anlattı."], "ipuclari": {"futbolu": "Kitaptaki toplar futbol topu muydu? Onlar kaba sözlerdi.", "uykuyu": "Kitap uykuyu mu anlattı, sözleri mi?"}, "ipucu": "Kitap en çok neyi anlattı? Kuşlar ve toplar neydi?", "bitti": "Kitabı bitirdin! Sen de sözlerini seç.", "kodlar": ["T.O.2.3.b", "T.Y.2.2.f", "KB1", "KB2.13", "E1.5"], "uygulama": "U11", "kanit": "uretim"}]};
+  const CONFIG = {"durak": {"i": 29, "soru": "Duru kendi kendine “Kuş mu top mu?” diye sordu. Sence ne diyecek?", "secenekler": [["💛", "“Ben teşekkür ederim.”"], ["🤐", "Hiçbir şey demeyecek"], ["😠", "“Çekil önümden!”"]], "kodlar": ["T.D.2.2.ç", "KB2.12", "E3.2"]}, "giris_kodlar": ["T.O.2.2.c", "KB2.11", "KB2.12", "OB4", "E1.1"], "etkinlikler": [{"id": "e1", "tip": "secim", "ad": "Neden?", "mino": "Bütün kitabı düşün!", "sorular": [{"soru": "Kitabın sayfaları <b>neden</b> rengârenk kuşlarla doluydu?", "dogru": 0, "kartlar": [{"ad": "Duru kibar sözler söyledi"}, {"ad": "Duru sayfaları boyadı"}, {"ad": "Mino kuş çizdi"}], "ipucu": "Kitapta kuşlar nereden çıkıyordu?", "iyi": "Evet! Her kibar söz bir kuş oldu."}], "kodlar": ["T.O.2.3.b", "KB2.10", "KB2.11"], "uygulama": "U8"}, {"id": "e2", "tip": "ikili", "ad": "Kuş mu top mu?", "soru": "Kitapta bu sözler kuş mu oldu, top mu?", "etiketler": [["🐦", "Kuş"], ["⚪", "Top"]], "satirlar": [{"t": "“Dokunma, o benim!”", "c": 1, "not_": "Son simit: Ozan’a bağırdı."}, {"t": "“Günaydın, anneciğim!”", "c": 0, "not_": "İlk kuş pembeydi."}, {"t": "“Sus, ben biliyorum!”", "c": 1, "not_": "Efe’nin sözü kesildi."}, {"t": "“Ben teşekkür ederim.”", "c": 0, "not_": "Son sayfadaki teşekkür."}], "ipucu": "Bu söz birini sevindirdi mi, üzdü mü?", "bitti": "Hepsini bildin! Bütün kitabı hatırladın.", "kodlar": ["T.O.2.3.a", "KB1", "KB2.8"], "uygulama": "U10"}, {"id": "e3", "tip": "tasarla", "ad": "Son görev", "soru": "Son görev: Bugün kime bir söz kuşu göndereceksin?", "mino": "Kime, hangi sözü? Kuşunu hazırla!", "gruplar": [{"ad": "Kime", "tip": "yazi", "secenekler": [["", "Aileme:"], ["", "Öğretmenime:"], ["", "Arkadaşıma:"], ["", "Kardeşime:"]]}, {"ad": "Sözü", "tip": "yazi", "secenekler": [["", "Teşekkür ederim."], ["", "Özür dilerim."], ["", "Günaydın!"], ["", "Seni seviyorum."]]}, {"ad": "Rengi", "tip": "renk", "secenekler": [["#f5c518", "Altın"], ["#ff8fb1", "Pembe"], ["#7cc4ff", "Gök mavisi"], ["#7ed6a0", "Yeşil"]]}], "gonder": "Söz kuşumu gönder ✓", "bitti": "Harika! Şimdi bu sözü bugün gerçekten söyle.", "kodlar": ["T.K.2.2.h", "T.Y.2.2.f", "SDB2.1", "KB2.20", "D14"], "uygulama": "U15", "kanit": "uretim"}, {"id": "e4", "tip": "kelime", "ad": "Bence…", "onek": ["Bence", "bu", "kitap"], "soru": "Kitabı bitirdin! Sen ne düşünüyorsun? Cümleyi tamamla.", "kartlar": ["bize", "sözlerin", "gücünü", "anlattı.", "futbolu", "uykuyu"], "cevap": ["bize", "sözlerin", "gücünü", "anlattı."], "ipuclari": {"futbolu": "Kitaptaki toplar futbol topu muydu? Onlar kaba sözlerdi.", "uykuyu": "Kitap uykuyu mu anlattı, sözleri mi?"}, "ipucu": "Kitap en çok neyi anlattı? Kuşlar ve toplar neydi?", "bitti": "Kitabı bitirdin! Sen de sözlerini seç.", "kodlar": ["T.O.2.3.b", "T.Y.2.2.f", "KB1", "KB2.13", "E1.5"], "uygulama": "U11", "kanit": "uretim"}]};
 
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -842,7 +842,7 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
   // ===== SESLİ OKUMA: Vids anlatıcısı + kelime takibi =====
   // OKUMA_ZAMAN: ekrandaki her kelimenin (başlık dahil, bölüm numarası hariç) sesteki başlangıç saniyesi.
   // ses/vids/zamanla.py doldurur.
-  const OKUMA_ZAMAN = /*ZAMAN*/[0.25,0.55,0.69,0.91,1.31,2.39,2.67,2.83,3.21,3.81,3.97,5.17,5.43,5.95,6.33,6.99,7.45,8.69,8.97,9.65,9.95,10.25,10.49,11.67,11.89,12.43,13.39,13.63,13.79,14.03,14.93,15.21,16.37,16.59,17.07,17.31,18.51,18.83,19.23,19.51,19.71,20.05,20.29,20.67,21.13,22.29,22.55,22.79,23.07,23.49]/*ZAMAN*/;
+  const OKUMA_ZAMAN = /*ZAMAN*/[0.25,0.47,0.99,1.17,2.15,2.63,2.81,3.03,3.37,3.91,4.07,4.95,5.55,6.21,6.83,7.61,8.43,8.95,9.99,10.87,11.05,11.37,11.61,12.49,12.69,13.09,14.37,14.71,15.33,15.51,15.73,15.99,17.07,17.47,18.71,18.97,19.51,19.91,20.95,21.31,21.77,22.15,22.35,22.81,23.09,23.53,24.05,25.33,25.71,26.07,26.41,26.89]/*ZAMAN*/;
   const DINLEME = { baslatma: 0, tamamlama: 0 };
   (function () {
     const metinler = [];
@@ -866,6 +866,7 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
       n.replaceWith(frag);
     });
     const ses = $('#okumaSes'), btn = $('#dinleBtn');
+    if (!ses || !btn || !OKUMA_ZAMAN) { if (btn) btn.remove(); return; }   // metne ait anlatım yok: Dinle yok
     if (OKUMA_ZAMAN && OKUMA_ZAMAN.length !== i + 1) console.warn('Okuma zamanı kelime sayısını tutmuyor', OKUMA_ZAMAN.length, i + 1);
     let su = -1, raf = 0;
     const isaretle = k => {
