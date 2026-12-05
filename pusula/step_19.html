@@ -609,11 +609,15 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
   .govde{padding:5px 6px}
   .panel{gap:5px}
   /* Hazırlık: resim solda, kart sağda; yalnız başlık, soru ve tahminler */
-  .giris-sahne{display:flex; flex-direction:row; border-width:2px; border-radius:18px}
-  .giris-bg{position:relative; inset:auto; flex:none; width:42%; height:auto; min-height:0; align-self:stretch; object-fit:cover}
-  .giris-kart{position:relative; inset:auto; transform:none; width:auto; flex:1; align-self:stretch; min-width:0; margin:0; padding:8px 12px; gap:6px; max-height:none; overflow:visible; border-radius:0; justify-content:center}
+  /* Okuma önde (Ben 05.12.2026): resim silik arka plan, yazı ortada kitap sayfası gibi */
+  .giris-sahne{display:flex; align-items:center; justify-content:center; border-width:2px; border-radius:18px; background:#f6ead6}
+  .giris-bg{position:absolute; inset:0; width:100%; height:100%; min-height:0; object-fit:cover; opacity:.22; filter:blur(1.5px) saturate(.8)}
+  .giris-kart{position:relative; inset:auto; transform:none; width:min(600px,92%); flex:none; min-width:0; margin:0; padding:12px 22px 12px 30px; gap:7px; max-height:96%; overflow:visible; justify-content:center;
+    border-radius:6px 18px 18px 6px; background:#fffdf7; border:1px solid #ecdcc2; box-shadow:inset 14px 0 14px -12px rgba(120,80,40,.35), 4px 6px 0 -1px #f3e6cf, 0 10px 24px -12px rgba(80,50,20,.4)}
   .hazirlik-rozet,.giris-bilgi{display:none}
-  .giris-kart h2{font-size:19px}
+  .giris-kart h2{font-size:22px}
+  .giris-kart h2::before,.bolum-baslik::before{content:""; display:inline-block; width:1.05em; height:.8em; margin-right:.35em; vertical-align:-.05em;
+    background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 18'%3E%3Cpath d='M12 3C9 1 5 1 1 2v14c4-1 8-1 11 1 3-2 7-2 11-1V2c-4-1-8-1-11 1z' fill='%23fff3dc' stroke='%23b4570f' stroke-width='1.6' stroke-linejoin='round'/%3E%3Cpath d='M12 3v14' stroke='%23b4570f' stroke-width='1.6'/%3E%3C/svg%3E")}
   .giris-kart .giris-soru{margin:0; font-size:16px; line-height:1.25}
   .tahmin-buyuk{gap:6px}
   .tahmin-buyuk button{min-height:0; padding:4px 10px 4px 5px; font-size:15px; gap:8px; border-width:2px}
@@ -631,8 +635,23 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
   .okuma-pop .tahmin-buyuk button{justify-content:center; text-align:center}
   .okuma-pop .tahmin-cevap{display:none}
   /* Okuma */
-  .oku-izgara{gap:8px}
-  .oku-sag{gap:5px}
+  .oku-izgara{display:flex; justify-content:center; position:relative; gap:0; height:100%}
+  .oku-resim{position:absolute; inset:0; border:0; border-radius:16px; box-shadow:none; opacity:.18; filter:blur(1.5px) saturate(.8); pointer-events:none}
+  .oku-sag{position:relative; z-index:1; width:min(720px,100%); gap:5px; padding:8px 16px 8px 26px; border-radius:6px 18px 18px 6px; background:#fffdf7;
+    border:1px solid #ecdcc2; box-shadow:inset 14px 0 14px -12px rgba(120,80,40,.35), 4px 6px 0 -1px #f3e6cf, 0 10px 24px -12px rgba(80,50,20,.4)}
+  .oku-sag{padding-top:6px; padding-bottom:6px}
+  .oku-sag .satirlar{border:0; background:transparent; box-shadow:none; padding:2px 4px; line-height:1.65; -webkit-mask-image:none; mask-image:none;
+    columns:2; column-gap:34px; column-rule:1px solid #ecdcc2; column-fill:auto; overflow-x:auto; overflow-y:hidden; scrollbar-width:none; font-size:var(--yk,17px)!important}
+  .oku-sag .satirlar::-webkit-scrollbar{display:none}
+  .oku-sag .satirlar p{margin:0 0 .4em}
+  .oku-sag .kaydir-ipucu{display:none!important}
+  .yk-sayfalar{display:flex; align-items:center; justify-content:center; gap:10px; flex:none; margin:-2px 0 0}
+  .yk-sayfalar[hidden]{display:none}
+  .yk-sayfalar button{width:40px; height:32px; padding:0; border-radius:12px; border:2px solid #ecdcc2; background:#fff; color:#b4570f; font:800 20px/1 system-ui; box-shadow:0 2px 0 #ecdcc2; cursor:pointer}
+  .yk-sayfalar button:disabled{opacity:.3; box-shadow:none}
+  .yk-sayfalar span{min-width:44px; text-align:center; font:800 13px system-ui; color:#8a6a4a}
+  #okudum,#okumaBaslaSen{min-height:36px; font-size:15px}
+  .bolum-baslik{font-size:19px}
   .baslik-satir .dinle-btn{min-height:34px}
   #okudum{min-height:36px; font-size:15px}
   /* Etkinlikler */
@@ -677,7 +696,6 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
 }
 /* Küçük telefon (yatayda 340 px'ten kısa): Hazırlık kartında simgeler düşer, resim daralır */
 @media (orientation:landscape) and (max-height:500px) and (max-height:340px){
-  .giris-bg{width:34%}
   .giris-kart{padding:6px 10px; gap:4px}
   .giris-kart h2{font-size:16px}
   .giris-kart .giris-soru{font-size:14px}
@@ -1584,5 +1602,52 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
   addEventListener('resize', window.kutuIpucu); window.kutuIpucu();
 })();
 /* kutu_kaydir.py son */</script>
+<script>/* yatay_kisa.py */
+(() => {   // yatayda okuma metni iki sütunlu kitap sayfası: yazı 19 px'ten başlar, en az 16 px; sığmazsa sayfa çevrilir
+  const q = matchMedia('(orientation:landscape) and (max-height:500px)'), GAP = 34;
+  const sayfaGen = b => b.clientWidth + GAP;
+  function cubuk(b) {
+    let n = b.nextElementSibling;
+    if (!n || !n.classList.contains('yk-sayfalar')) {
+      n = document.createElement('div'); n.className = 'yk-sayfalar'; n.hidden = true;
+      n.innerHTML = '<button type="button" aria-label="Önceki sayfa">‹</button><span></span><button type="button" aria-label="Sonraki sayfa">›</button>';
+      b.after(n);
+      const [g, , i] = n.children;
+      g.onclick = () => b.scrollTo({left: Math.max(0, Math.round(b.scrollLeft / sayfaGen(b)) - 1) * sayfaGen(b), behavior: 'smooth'});
+      i.onclick = () => b.scrollTo({left: (Math.round(b.scrollLeft / sayfaGen(b)) + 1) * sayfaGen(b), behavior: 'smooth'});
+      let t = 0;
+      b.addEventListener('scroll', () => { yaz(b); clearTimeout(t); t = setTimeout(() => {   // parmakla kaydırınca en yakın sayfaya otur
+        const hedef = Math.round(b.scrollLeft / sayfaGen(b)) * sayfaGen(b); if (Math.abs(hedef - b.scrollLeft) > 2) b.scrollTo({left: hedef, behavior: 'smooth'}); }, 140); }, {passive: true});
+      // sesli okumada vurgulanan kelime (.ok-k.su) başka sayfadaysa o sayfaya çevir; sayfanın kendi takibi yalnız dikey kaydırır
+      new MutationObserver(ms => {
+        if (!q.matches) return;
+        const e = ms.map(m => m.target).find(x => x.classList && x.classList.contains('su')); if (!e) return;
+        const s = Math.floor((e.getBoundingClientRect().left - b.getBoundingClientRect().left + b.scrollLeft + 2) / sayfaGen(b));
+        if (s !== Math.round(b.scrollLeft / sayfaGen(b))) b.scrollTo({left: s * sayfaGen(b), behavior: 'smooth'});
+      }).observe(b, {subtree: true, attributes: true, attributeFilter: ['class']});
+    }
+    return n;
+  }
+  function yaz(b) {
+    const n = b.nextElementSibling; if (!n || !n.classList.contains('yk-sayfalar')) return;
+    const top = Math.max(1, Math.round((b.scrollWidth + GAP) / sayfaGen(b))), su = Math.min(top, Math.round(b.scrollLeft / sayfaGen(b)) + 1);
+    n.hidden = top < 2; n.children[1].textContent = su + ' / ' + top; n.children[0].disabled = su <= 1; n.children[2].disabled = su >= top;
+  }
+  function sigdir2() {
+    document.querySelectorAll('#satirlar,#satirlarSen').forEach(b => { b.style.removeProperty('--yk'); const n = b.nextElementSibling; if (n && n.classList.contains('yk-sayfalar')) n.hidden = true; });
+    if (!q.matches) return;
+    document.querySelectorAll('#satirlar,#satirlarSen').forEach(b => {
+      if (!b.offsetParent) return;
+      let px = 19; b.style.setProperty('--yk', px + 'px');
+      while (b.scrollWidth > b.clientWidth + 1 && px > 16) { px--; b.style.setProperty('--yk', px + 'px'); }
+      cubuk(b); yaz(b);
+    });
+  }
+  let bek = 0; const sonra = () => { cancelAnimationFrame(bek); bek = requestAnimationFrame(sigdir2); };
+  addEventListener('resize', sonra);
+  new MutationObserver(sonra).observe(document.body, {subtree: true, attributes: true, attributeFilter: ['hidden']});
+  document.fonts && document.fonts.ready.then(sonra); sonra();
+})();
+/* yatay_kisa.py son */</script>
 </body>
 </html>
