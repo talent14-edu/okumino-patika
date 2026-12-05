@@ -641,7 +641,7 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
     border:1px solid #ecdcc2; box-shadow:inset 14px 0 14px -12px rgba(120,80,40,.35), 4px 6px 0 -1px #f3e6cf, 0 10px 24px -12px rgba(80,50,20,.4)}
   .oku-sag{padding-top:6px; padding-bottom:6px}
   .oku-sag .satirlar{border:0; background:transparent; box-shadow:none; padding:2px 4px; line-height:1.65; -webkit-mask-image:none; mask-image:none;
-    columns:2; column-gap:34px; column-rule:1px solid #ecdcc2; column-fill:auto; overflow-x:auto; overflow-y:hidden; scrollbar-width:none; font-size:var(--yk,17px)!important}
+    columns:2; column-gap:34px; column-rule:1px solid #ecdcc2; column-fill:auto; overflow-x:auto; overflow-y:hidden; scrollbar-width:none; font-size:var(--yk,17px)!important; --yk-bas:19; --yk-min:16}
   .oku-sag .satirlar::-webkit-scrollbar{display:none}
   .oku-sag .satirlar p{margin:0 0 .4em}
   .oku-sag .kaydir-ipucu{display:none!important}
@@ -708,6 +708,54 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
   .tas-grup p,.tas-gruplar:has(.tas-grup:nth-child(4)) .tas-grup p{width:62px; font-size:11px}
   .tas-grup .kkart,.tas-gruplar:has(.tas-grup:nth-child(4)) .kkart{font-size:12px; padding:1px 6px}
   .tas-grup .renk,.tas-gruplar:has(.tas-grup:nth-child(4)) .renk{width:22px; height:22px}
+}
+/* Tablet: okuma önde, okuma alanı büyük. Yatayda resim silik arka plan + iki sütunlu kitap sayfası,
+   dikeyde resim üstte ince şerit + tek sütun. Yazı 24 px'ten başlar, en az 20 px; sığmazsa sayfa çevrilir. */
+@media (hover:none) and (pointer:coarse) and (min-width:700px) and (min-height:501px){
+  .araclar .arac{display:none!important}
+  .giris-kart h2::before,.bolum-baslik::before{content:""; display:inline-block; width:1.05em; height:.8em; margin-right:.35em; vertical-align:-.05em;
+    background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 18'%3E%3Cpath d='M12 3C9 1 5 1 1 2v14c4-1 8-1 11 1 3-2 7-2 11-1V2c-4-1-8-1-11 1z' fill='%23fff3dc' stroke='%23b4570f' stroke-width='1.6' stroke-linejoin='round'/%3E%3Cpath d='M12 3v14' stroke='%23b4570f' stroke-width='1.6'/%3E%3C/svg%3E")}
+  .oku-sag{position:relative; z-index:1; gap:10px; padding:16px 28px 16px 46px; border-radius:8px 24px 24px 8px; background:#fffdf7;
+    border:1px solid #ecdcc2; box-shadow:inset 18px 0 18px -14px rgba(120,80,40,.35), 6px 8px 0 -1px #f3e6cf, 0 14px 30px -14px rgba(80,50,20,.4)}
+  .bolum-baslik{font-size:30px}
+  .baslik-satir .dinle-btn{min-height:50px; font-size:19px}
+  .oku-sag .satirlar{border:0; background:transparent; box-shadow:none; padding:4px 6px; line-height:1.7; -webkit-mask-image:none; mask-image:none;
+    column-fill:auto; column-rule:1px solid #ecdcc2; overflow-x:auto; overflow-y:hidden; scrollbar-width:none; font-size:var(--yk,22px)!important; --yk-bas:24; --yk-min:20}
+  .oku-sag .satirlar::-webkit-scrollbar{display:none}
+  .oku-sag .satirlar p{margin:0 0 .45em}
+  .oku-sag .kaydir-ipucu{display:none!important}
+  .oku-sag .satirlar .yk-bos{display:block; break-before:column; height:1px; margin:0}
+  .yk-sayfalar{display:flex; align-items:center; justify-content:center; gap:16px; flex:none}
+  .yk-sayfalar[hidden]{display:none}
+  .yk-sayfalar button{width:60px; height:48px; padding:0; border-radius:16px; border:2px solid #ecdcc2; background:#fff; color:#b4570f; font:800 26px/1 system-ui; box-shadow:0 3px 0 #ecdcc2; cursor:pointer}
+  .yk-sayfalar button:disabled{opacity:.3; box-shadow:none}
+  .yk-sayfalar span{min-width:60px; text-align:center; font:800 17px system-ui; color:#8a6a4a}
+  #okudum,#okumaBaslaSen{min-height:56px; font-size:21px}
+}
+@media (hover:none) and (pointer:coarse) and (min-width:700px) and (min-height:501px) and (orientation:landscape){
+  .oku-izgara{display:flex; justify-content:center; position:relative; gap:0; height:100%}
+  .oku-resim{position:absolute; inset:0; border:0; border-radius:22px; box-shadow:none; opacity:.2; filter:blur(2px) saturate(.8); pointer-events:none}
+  .oku-sag{width:min(1040px,100%)}
+  .oku-sag .satirlar{columns:2; column-gap:56px}
+  /* Hazırlık: resim silik arka plan, kart ortada kitap sayfası */
+  .giris-sahne{display:flex; align-items:center; justify-content:center; background:#f6ead6}
+  .giris-bg{position:absolute; inset:0; width:100%; height:100%; min-height:0; object-fit:cover; opacity:.22; filter:blur(2px) saturate(.8)}
+  .giris-kart{position:relative; inset:auto; transform:none; width:min(820px,90%); flex:none; min-width:0; margin:0; padding:20px 34px 20px 48px; gap:12px; max-height:96%; overflow:visible; justify-content:center;
+    border-radius:8px 24px 24px 8px; background:#fffdf7; border:1px solid #ecdcc2; box-shadow:inset 18px 0 18px -14px rgba(120,80,40,.35), 6px 8px 0 -1px #f3e6cf, 0 14px 30px -14px rgba(80,50,20,.4)}
+  .hazirlik-rozet{display:none}
+  .giris-kart h2{font-size:30px}
+  .giris-bilgi{padding:8px 14px}
+  .giris-bilgi p{font-size:16px}
+  .giris-kart .giris-soru{margin:0; font-size:22px; line-height:1.3}
+  .tahmin-buyuk{gap:10px}
+  .tahmin-buyuk button{min-height:0; padding:8px 14px 8px 8px; font-size:21px}
+  .tahmin-buyuk button i{width:44px; height:44px}
+}
+@media (hover:none) and (pointer:coarse) and (min-width:700px) and (min-height:501px) and (orientation:portrait){
+  .oku-izgara{display:flex; flex-direction:column; gap:14px; height:100%}
+  .oku-resim{flex:none; height:clamp(120px,16vh,210px)}
+  .oku-sag{flex:1; min-height:0; width:100%; box-sizing:border-box}
+  .oku-sag .satirlar{columns:1; column-gap:60px}
 }
 /* yatay_kisa.py son */
 </style>
@@ -1692,11 +1740,12 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
 /* kutu_kaydir.py son */</script>
 <script>/* yatay_kisa.py */
 (() => {   // yatayda okuma metni iki sütunlu kitap sayfası: yazı 19 px'ten başlar, en az 16 px; sığmazsa sayfa çevrilir
-  const q = matchMedia('(orientation:landscape) and (max-height:500px)'), GAP = 34;
+  const q = matchMedia('(orientation:landscape) and (max-height:500px), (hover:none) and (pointer:coarse) and (min-width:700px) and (min-height:501px)');
+  const aralik = b => parseFloat(getComputedStyle(b).columnGap) || 0, kolon = b => parseInt(getComputedStyle(b).columnCount) || 1;
   // Sütunlar iç boşluğun içinde dizilir: bir sayfa = içerik genişliği + sütun aralığı (clientWidth iç boşluğu da sayar;
   // onu kullanınca her sayfada 8 px kayıyordu, 2. sayfada sol sütunun harfleri kesik görünüyordu).
   const enFazla = (b, x) => Math.max(0, Math.min(x, b.scrollWidth - b.clientWidth));   // hedef kutunun sonunu aşmasın: aşarsa çekiştirme döngüsü olur
-  const sayfaGen = b => { const c = getComputedStyle(b); return b.clientWidth - parseFloat(c.paddingLeft) - parseFloat(c.paddingRight) + GAP; };
+  const sayfaGen = b => { const c = getComputedStyle(b); return b.clientWidth - parseFloat(c.paddingLeft) - parseFloat(c.paddingRight) + aralik(b); };
   function cubuk(b) {
     let n = b.nextElementSibling;
     if (!n || !n.classList.contains('yk-sayfalar')) {
@@ -1725,7 +1774,7 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
   }
   function yaz(b) {
     const n = b.nextElementSibling; if (!n || !n.classList.contains('yk-sayfalar')) return;
-    const top = Math.max(1, Math.round((b.scrollWidth + GAP) / sayfaGen(b))), su = Math.min(top, Math.round(b.scrollLeft / sayfaGen(b)) + 1);
+    const top = Math.max(1, Math.round((b.scrollWidth + aralik(b)) / sayfaGen(b))), su = Math.min(top, Math.round(b.scrollLeft / sayfaGen(b)) + 1);
     n.hidden = top < 2; n.children[1].textContent = su + ' / ' + top; n.children[0].disabled = su <= 1; n.children[2].disabled = su >= top;
   }
   // Sütun sayısı tekse son sayfa yarımdır ve kutu oraya ancak yarım sayfa kayabilir (son sayfa iki sütun arasında kayık
@@ -1733,8 +1782,9 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
   function cift(b) {
     b.querySelector(':scope>.yk-bos')?.remove();
     const c = getComputedStyle(b), ic = b.scrollWidth - parseFloat(c.paddingLeft) - parseFloat(c.paddingRight);
-    const sutun = Math.round((ic + GAP) / (sayfaGen(b) / 2));
-    if (sutun > 1 && sutun % 2) { const s = document.createElement('span'); s.className = 'yk-bos'; s.setAttribute('aria-hidden', 'true'); b.append(s); }
+    const k = kolon(b); if (k < 2) return;
+    const sutun = Math.round((ic + aralik(b)) / (sayfaGen(b) / k));
+    if (sutun > 1 && sutun % k) { const s = document.createElement('span'); s.className = 'yk-bos'; s.setAttribute('aria-hidden', 'true'); b.append(s); }
   }
   // Sayfanın başka yerinde bir şey açılıp kapanınca (bildirim, düğme) yeniden ölçülür; kutunun boyu ve metni aynıysa
   // yazı boyutu yeniden hesaplanmaz, yalnız sayfa kenarına hizalanır. Hesap gerekirse okunan sayfa korunur.
@@ -1746,8 +1796,9 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
       const sayfaNo = b.dataset.ykAnahtar ? Math.round(b.scrollLeft / sayfaGen(b)) : 0;
       cubuk(b);
       if (b.dataset.ykAnahtar !== anahtar) {   // değişmediyse dokunma: süren sayfa çevirmeyi kesmesin
-        let px = 19; b.style.setProperty('--yk', px + 'px');
-        while (b.scrollWidth > b.clientWidth + 1 && px > 16) { px--; b.style.setProperty('--yk', px + 'px'); }
+        const cs = getComputedStyle(b), alt = parseFloat(cs.getPropertyValue('--yk-min')) || 16;
+        let px = parseFloat(cs.getPropertyValue('--yk-bas')) || 19; b.style.setProperty('--yk', px + 'px');
+        while (b.scrollWidth > b.clientWidth + 1 && px > alt) { px--; b.style.setProperty('--yk', px + 'px'); }
         cift(b);
         b.dataset.ykAnahtar = b.clientWidth + 'x' + b.clientHeight + ':' + b.textContent.length;
         const hedef = enFazla(b, sayfaNo * sayfaGen(b));
