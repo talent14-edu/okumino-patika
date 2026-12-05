@@ -594,6 +594,7 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
   .oku-sag .satirlar::-webkit-scrollbar{display:none}
   .oku-sag .satirlar p{margin:0 0 .4em}
   .oku-sag .kaydir-ipucu{display:none!important}
+  .oku-sag .satirlar .yk-bos{display:block; break-before:column; height:1px; margin:0}
   .yk-sayfalar{display:flex; align-items:center; justify-content:center; gap:10px; flex:none; margin:-2px 0 0}
   .yk-sayfalar[hidden]{display:none}
   .yk-sayfalar button{width:40px; height:32px; padding:0; border-radius:12px; border:2px solid #ecdcc2; background:#fff; color:#b4570f; font:800 20px/1 system-ui; box-shadow:0 2px 0 #ecdcc2; cursor:pointer}
@@ -1341,25 +1342,32 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
 <script>/* yatay_kisa.py */
 (() => {   // yatayda okuma metni iki sütunlu kitap sayfası: yazı 19 px'ten başlar, en az 16 px; sığmazsa sayfa çevrilir
   const q = matchMedia('(orientation:landscape) and (max-height:500px)'), GAP = 34;
-  const sayfaGen = b => b.clientWidth + GAP;
+  // Sütunlar iç boşluğun içinde dizilir: bir sayfa = içerik genişliği + sütun aralığı (clientWidth iç boşluğu da sayar;
+  // onu kullanınca her sayfada 8 px kayıyordu, 2. sayfada sol sütunun harfleri kesik görünüyordu).
+  const enFazla = (b, x) => Math.max(0, Math.min(x, b.scrollWidth - b.clientWidth));   // hedef kutunun sonunu aşmasın: aşarsa çekiştirme döngüsü olur
+  const sayfaGen = b => { const c = getComputedStyle(b); return b.clientWidth - parseFloat(c.paddingLeft) - parseFloat(c.paddingRight) + GAP; };
   function cubuk(b) {
     let n = b.nextElementSibling;
     if (!n || !n.classList.contains('yk-sayfalar')) {
       n = document.createElement('div'); n.className = 'yk-sayfalar'; n.hidden = true;
       n.innerHTML = '<button type="button" aria-label="Önceki sayfa">‹</button><span></span><button type="button" aria-label="Sonraki sayfa">›</button>';
       b.after(n);
+      // Sayfanın kendi kelime takibi kutuyu dikey kaydırır (scrollTo({top})); yatay sayfa düzeninde bu çağrı süren
+      // sayfa çevirmeyi yarıda keser ve sayfa kenarı kayık kalır. Yataydayken yalnız-dikey çağrılar yok sayılır.
+      const asil = b.scrollTo.bind(b);
+      b.scrollTo = function (o, y) { if (q.matches && (o && typeof o === 'object' ? !('left' in o) : y !== undefined && o === b.scrollLeft)) return; return asil.apply(null, arguments); };
       const [g, , i] = n.children;
       g.onclick = () => b.scrollTo({left: Math.max(0, Math.round(b.scrollLeft / sayfaGen(b)) - 1) * sayfaGen(b), behavior: 'smooth'});
       i.onclick = () => b.scrollTo({left: (Math.round(b.scrollLeft / sayfaGen(b)) + 1) * sayfaGen(b), behavior: 'smooth'});
       let t = 0;
       b.addEventListener('scroll', () => { yaz(b); clearTimeout(t); t = setTimeout(() => {   // parmakla kaydırınca en yakın sayfaya otur
-        const hedef = Math.round(b.scrollLeft / sayfaGen(b)) * sayfaGen(b); if (Math.abs(hedef - b.scrollLeft) > 2) b.scrollTo({left: hedef, behavior: 'smooth'}); }, 140); }, {passive: true});
+        const hedef = enFazla(b, Math.round(b.scrollLeft / sayfaGen(b)) * sayfaGen(b)); if (Math.abs(hedef - b.scrollLeft) > 2) b.scrollTo({left: hedef, behavior: 'smooth'}); }, 140); }, {passive: true});
       // sesli okumada vurgulanan kelime (.ok-k.su) başka sayfadaysa o sayfaya çevir; sayfanın kendi takibi yalnız dikey kaydırır
       new MutationObserver(ms => {
         if (!q.matches) return;
         const e = ms.map(m => m.target).find(x => x.classList && x.classList.contains('su')); if (!e) return;
         const s = Math.floor((e.getBoundingClientRect().left - b.getBoundingClientRect().left + b.scrollLeft + 2) / sayfaGen(b));
-        if (s !== Math.round(b.scrollLeft / sayfaGen(b))) b.scrollTo({left: s * sayfaGen(b), behavior: 'smooth'});
+        const x = enFazla(b, s * sayfaGen(b)); if (Math.abs(x - b.scrollLeft) > 2) b.scrollTo({left: x, behavior: 'smooth'});
       }).observe(b, {subtree: true, attributes: true, attributeFilter: ['class']});
     }
     return n;
@@ -1369,14 +1377,32 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
     const top = Math.max(1, Math.round((b.scrollWidth + GAP) / sayfaGen(b))), su = Math.min(top, Math.round(b.scrollLeft / sayfaGen(b)) + 1);
     n.hidden = top < 2; n.children[1].textContent = su + ' / ' + top; n.children[0].disabled = su <= 1; n.children[2].disabled = su >= top;
   }
+  // Sütun sayısı tekse son sayfa yarımdır ve kutu oraya ancak yarım sayfa kayabilir (son sayfa iki sütun arasında kayık
+  // görünür). Sona boş bir sütun eklenir; böylece her sayfa tam iki sütun olur.
+  function cift(b) {
+    b.querySelector(':scope>.yk-bos')?.remove();
+    const c = getComputedStyle(b), ic = b.scrollWidth - parseFloat(c.paddingLeft) - parseFloat(c.paddingRight);
+    const sutun = Math.round((ic + GAP) / (sayfaGen(b) / 2));
+    if (sutun > 1 && sutun % 2) { const s = document.createElement('span'); s.className = 'yk-bos'; s.setAttribute('aria-hidden', 'true'); b.append(s); }
+  }
+  // Sayfanın başka yerinde bir şey açılıp kapanınca (bildirim, düğme) yeniden ölçülür; kutunun boyu ve metni aynıysa
+  // yazı boyutu yeniden hesaplanmaz, yalnız sayfa kenarına hizalanır. Hesap gerekirse okunan sayfa korunur.
   function sigdir2() {
-    document.querySelectorAll('#satirlar,#satirlarSen').forEach(b => { b.style.removeProperty('--yk'); const n = b.nextElementSibling; if (n && n.classList.contains('yk-sayfalar')) n.hidden = true; });
-    if (!q.matches) return;
     document.querySelectorAll('#satirlar,#satirlarSen').forEach(b => {
-      if (!b.offsetParent) return;
-      let px = 19; b.style.setProperty('--yk', px + 'px');
-      while (b.scrollWidth > b.clientWidth + 1 && px > 16) { px--; b.style.setProperty('--yk', px + 'px'); }
-      cubuk(b); yaz(b);
+      const n = b.nextElementSibling, cb = n && n.classList.contains('yk-sayfalar') ? n : null;
+      if (!q.matches || !b.offsetParent) { if (b.dataset.ykAnahtar) { b.style.removeProperty('--yk'); delete b.dataset.ykAnahtar; b.querySelector(':scope>.yk-bos')?.remove(); } if (cb) cb.hidden = true; return; }
+      const anahtar = b.clientWidth + 'x' + b.clientHeight + ':' + b.textContent.length;
+      const sayfaNo = b.dataset.ykAnahtar ? Math.round(b.scrollLeft / sayfaGen(b)) : 0;
+      cubuk(b);
+      if (b.dataset.ykAnahtar !== anahtar) {   // değişmediyse dokunma: süren sayfa çevirmeyi kesmesin
+        let px = 19; b.style.setProperty('--yk', px + 'px');
+        while (b.scrollWidth > b.clientWidth + 1 && px > 16) { px--; b.style.setProperty('--yk', px + 'px'); }
+        cift(b);
+        b.dataset.ykAnahtar = b.clientWidth + 'x' + b.clientHeight + ':' + b.textContent.length;
+        const hedef = enFazla(b, sayfaNo * sayfaGen(b));
+        if (Math.abs(b.scrollLeft - hedef) > 1) b.scrollTo({left: hedef, behavior: 'instant'});
+      }
+      yaz(b);
     });
   }
   let bek = 0; const sonra = () => { cancelAnimationFrame(bek); bek = requestAnimationFrame(sigdir2); };
